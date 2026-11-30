@@ -1,5 +1,41 @@
 {
-    "packages": [],
+    "packages": [
+        {
+            "name": "multivendorx/integrations",
+            "version": "dev-main",
+            "version_normalized": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "/home/runner/work/multivendorx/multivendorx/packages/php/integrations",
+                "reference": "cc4f8ee216f17af23b06c0d57c04d33690932f61"
+            },
+            "require": {
+                "php": ">=8.0"
+            },
+            "type": "library",
+            "installation-source": "dist",
+            "autoload": {
+                "psr-4": {
+                    "VuloLabs\\Integrations\\": "src/"
+                }
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "MultiVendorX",
+                    "email": "contact@multivendorx.com"
+                }
+            ],
+            "description": "Shared VuloForm/VuloMail integration base classes for the MultiVendorX family of plugins.",
+            "transport-options": {
+                "symlink": false,
+                "relative": false
+            },
+            "install-path": "../multivendorx/integrations"
+        }
+    ],
     "dev": false,
     "dev-package-names": []
 }

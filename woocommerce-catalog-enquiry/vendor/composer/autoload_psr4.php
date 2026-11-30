@@ -6,5 +6,6 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
+    'VuloLabs\\Integrations\\' => array($vendorDir . '/multivendorx/integrations/src'),
     'CatalogX\\' => array($baseDir . '/classes', $baseDir . '/modules'),
 );

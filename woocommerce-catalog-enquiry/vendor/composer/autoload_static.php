@@ -4,9 +4,13 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit47bc3dde97bc2da7a1a753496dad8092
+class ComposerStaticInit2382032717c68154c3df0f686ef88694
 {
     public static $prefixLengthsPsr4 = array (
+        'V' =>
+        array (
+            'VuloLabs\\Integrations\\' => 22,
+        ),
         'C' =>
         array (
             'CatalogX\\' => 9,
@@ -14,6 +18,10 @@ class ComposerStaticInit47bc3dde97bc2da7a1a753496dad8092
     );
 
     public static $prefixDirsPsr4 = array (
+        'VuloLabs\\Integrations\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/multivendorx/integrations/src',
+        ),
         'CatalogX\\' =>
         array (
             0 => __DIR__ . '/../..' . '/classes',
@@ -32,9 +40,8 @@ class ComposerStaticInit47bc3dde97bc2da7a1a753496dad8092
         'CatalogX\\Communications' => __DIR__ . '/../..' . '/classes/Communications.php',
         'CatalogX\\Core\\QuoteCart' => __DIR__ . '/../..' . '/classes/Core/QuoteCart.php',
         'CatalogX\\Core\\Session' => __DIR__ . '/../..' . '/classes/Core/Session.php',
-        'CatalogX\\Emails\\EnquiryEmail' => __DIR__ . '/../..' . '/classes/Emails/EnquiryEmail.php',
-        'CatalogX\\Emails\\RequestQuoteSendEmail' => __DIR__ . '/../..' . '/classes/Emails/RequestQuoteSendEmail.php',
         'CatalogX\\Enquiry\\Ajax' => __DIR__ . '/../..' . '/modules/Enquiry/Ajax.php',
+        'CatalogX\\Enquiry\\Cron' => __DIR__ . '/../..' . '/modules/Enquiry/Cron.php',
         'CatalogX\\Enquiry\\Frontend' => __DIR__ . '/../..' . '/modules/Enquiry/Frontend.php',
         'CatalogX\\Enquiry\\Module' => __DIR__ . '/../..' . '/modules/Enquiry/Module.php',
         'CatalogX\\Enquiry\\Rest' => __DIR__ . '/../..' . '/modules/Enquiry/Rest.php',
@@ -42,6 +49,12 @@ class ComposerStaticInit47bc3dde97bc2da7a1a753496dad8092
         'CatalogX\\Frontend' => __DIR__ . '/../..' . '/classes/Frontend.php',
         'CatalogX\\FrontendScripts' => __DIR__ . '/../..' . '/classes/FrontendScripts.php',
         'CatalogX\\Installer' => __DIR__ . '/../..' . '/classes/Installer.php',
+        'CatalogX\\Integrations\\PluginInstaller' => __DIR__ . '/../..' . '/classes/Integrations/PluginInstaller.php',
+        'CatalogX\\Integrations\\VuloForm\\Integration' => __DIR__ . '/../..' . '/classes/Integrations/VuloForm/Integration.php',
+        'CatalogX\\Integrations\\VuloForm\\Migration' => __DIR__ . '/../..' . '/classes/Integrations/VuloForm/Migration.php',
+        'CatalogX\\Integrations\\VuloForm\\Templates' => __DIR__ . '/../..' . '/classes/Integrations/VuloForm/Templates.php',
+        'CatalogX\\Integrations\\VuloMail\\Integration' => __DIR__ . '/../..' . '/classes/Integrations/VuloMail/Integration.php',
+        'CatalogX\\Integrations\\VuloMail\\Templates' => __DIR__ . '/../..' . '/classes/Integrations/VuloMail/Templates.php',
         'CatalogX\\Modules' => __DIR__ . '/../..' . '/classes/Modules.php',
         'CatalogX\\Quote\\Admin' => __DIR__ . '/../..' . '/modules/Quote/Admin.php',
         'CatalogX\\Quote\\Frontend' => __DIR__ . '/../..' . '/modules/Quote/Frontend.php',
@@ -51,6 +64,7 @@ class ComposerStaticInit47bc3dde97bc2da7a1a753496dad8092
         'CatalogX\\Quote\\Quotes' => __DIR__ . '/../..' . '/modules/Quote/Quotes.php',
         'CatalogX\\Quote\\Rest' => __DIR__ . '/../..' . '/modules/Quote/Rest.php',
         'CatalogX\\Quote\\Util' => __DIR__ . '/../..' . '/modules/Quote/Util.php',
+        'CatalogX\\RestAPI\\Controllers\\Dashboard' => __DIR__ . '/../..' . '/classes/RestAPI/Controllers/Dashboard.php',
         'CatalogX\\RestAPI\\Controllers\\Logs' => __DIR__ . '/../..' . '/classes/RestAPI/Controllers/Logs.php',
         'CatalogX\\RestAPI\\Controllers\\Settings' => __DIR__ . '/../..' . '/classes/RestAPI/Controllers/Settings.php',
         'CatalogX\\RestAPI\\Controllers\\Tour' => __DIR__ . '/../..' . '/classes/RestAPI/Controllers/Tour.php',
@@ -60,14 +74,18 @@ class ComposerStaticInit47bc3dde97bc2da7a1a753496dad8092
         'CatalogX\\Shortcode' => __DIR__ . '/../..' . '/classes/Shortcode.php',
         'CatalogX\\Utill' => __DIR__ . '/../..' . '/classes/Utill.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'VuloLabs\\Integrations\\PluginInstaller' => __DIR__ . '/..' . '/multivendorx/integrations/src/PluginInstaller.php',
+        'VuloLabs\\Integrations\\VuloFormIntegration' => __DIR__ . '/..' . '/multivendorx/integrations/src/VuloFormIntegration.php',
+        'VuloLabs\\Integrations\\VuloFormMigration' => __DIR__ . '/..' . '/multivendorx/integrations/src/VuloFormMigration.php',
+        'VuloLabs\\Integrations\\VuloMailIntegration' => __DIR__ . '/..' . '/multivendorx/integrations/src/VuloMailIntegration.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit47bc3dde97bc2da7a1a753496dad8092::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit47bc3dde97bc2da7a1a753496dad8092::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit47bc3dde97bc2da7a1a753496dad8092::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit2382032717c68154c3df0f686ef88694::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit2382032717c68154c3df0f686ef88694::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit2382032717c68154c3df0f686ef88694::$classMap;
 
         }, null, ClassLoader::class);
     }

@@ -8,5 +8,5 @@
 		'wp-i18n',
 		'wp-polyfill'
 	),
-	'version' => 'a200ef314a29af3fa193'
+	'version' => '8e4096befefaf60c774c'
 );
