@@ -7,8 +7,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-30T07:02:42+00:00\n"
-"Project-Id-Version: CatalogX — Catalog Mode, Enquiry & Quotes for WooCommerce 6.2.4\n"
+"POT-Creation-Date: 2026-12-31T11:31:50+00:00\n"
+"Project-Id-Version: CatalogX — Catalog Mode, Enquiry & Quotes for WooCommerce 6.2.5\n"
 "Report-Msgid-Bugs-To: https://catalogx.com/contact/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=catalogx\n"
 "X-Domain: woocommerce-catalog-enquiry\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -38,38 +38,38 @@ msgstr ""
 msgid "https://vulolabs.com/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=catalogx"
 msgstr ""
 
-#: classes/Admin.php:71
+#: classes/Admin.php:69
 #: assets/js/index.js:1
 msgid "Dashboard"
 msgstr ""
 
-#: classes/Admin.php:76
+#: classes/Admin.php:74
 #: assets/js/index.js:1
 msgid "Enquiry Messages"
 msgstr ""
 
-#: classes/Admin.php:81
+#: classes/Admin.php:79
 #: assets/js/index.js:1
 msgid "Quotation Requests"
 msgstr ""
 
-#: classes/Admin.php:86
+#: classes/Admin.php:84
 #: assets/js/index.js:1
 msgid "Wholesale Users"
 msgstr ""
 
-#: classes/Admin.php:91
+#: classes/Admin.php:89
 #: assets/js/index.js:1
 msgid "Dynamic Pricing Rules"
 msgstr ""
 
-#: classes/Admin.php:96
+#: classes/Admin.php:94
 #: classes/Communications.php:70
 #: assets/js/index.js:1
 msgid "Settings"
 msgstr ""
 
-#: classes/Admin.php:128
+#: classes/Admin.php:126
 #: classes/Communications.php:81
 #: classes/Communications.php:117
 #: classes/Communications.php:118
@@ -77,33 +77,33 @@ msgstr ""
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: classes/Admin.php:129
+#: classes/Admin.php:127
 msgid "Upgrade to pro"
 msgstr ""
 
-#: classes/Admin.php:146
-#: classes/Integrations/VuloForm/Templates.php:43
-#: classes/Integrations/VuloMail/Templates.php:58
+#: classes/Admin.php:144
+#: classes/Integrations/VuloForm/Templates.php:45
+#: classes/Integrations/VuloMail/Templates.php:60
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/setup-wizard/view.js:1
 #: assets/js/index.js:1
 msgid "CatalogX"
 msgstr ""
 
-#: classes/CatalogX.php:123
-#: modules/Quote/Frontend.php:104
+#: classes/CatalogX.php:131
+#: modules/Quote/Frontend.php:102
 #: assets/js/block/quote-button/index.js:1
 msgid "Add to Quote"
 msgstr ""
 
-#: classes/CatalogX.php:124
-#: modules/Quote/Frontend.php:105
+#: classes/CatalogX.php:132
+#: modules/Quote/Frontend.php:103
 msgid "View Quote"
 msgstr ""
 
-#: classes/CatalogX.php:125
-#: modules/Enquiry/Frontend.php:121
-#: modules/Enquiry/Frontend.php:335
+#: classes/CatalogX.php:133
+#: modules/Enquiry/Frontend.php:119
+#: modules/Enquiry/Frontend.php:333
 #: assets/js/block/enquiry-button/index.js:1
 msgid "Send an enquiry"
 msgstr ""
@@ -125,59 +125,59 @@ msgstr ""
 msgid "Support"
 msgstr ""
 
-#: classes/Core/QuoteCart.php:243
+#: classes/Core/QuoteCart.php:241
 msgid "Product added to quote cart."
 msgstr ""
 
-#: classes/Core/QuoteCart.php:248
+#: classes/Core/QuoteCart.php:246
 msgid "Product already added to quote cart."
 msgstr ""
 
-#: classes/Discovery/Communications.php:55
+#: classes/Discovery/Communications.php:54
 msgid "Customize Your Enquiry Forms with VuloForm!"
 msgstr ""
 
-#: classes/Discovery/Communications.php:56
+#: classes/Discovery/Communications.php:55
 msgid "Want to collect the information that matters most to your business? Install and activate VuloForm to access advanced form fields and customize your CatalogX product enquiry forms to match your business requirements."
 msgstr ""
 
-#: classes/Discovery/Communications.php:61
+#: classes/Discovery/Communications.php:60
 msgid "VuloForm"
 msgstr ""
 
-#: classes/Discovery/Communications.php:64
-#: classes/Discovery/Communications.php:102
+#: classes/Discovery/Communications.php:63
+#: classes/Discovery/Communications.php:101
 #: assets/js/index.js:1
 msgid "Learn more"
 msgstr ""
 
-#: classes/Discovery/Communications.php:70
-#: classes/Discovery/Communications.php:108
+#: classes/Discovery/Communications.php:69
+#: classes/Discovery/Communications.php:107
 #: classes/Discovery/Communications.php:161
 #: classes/EngagementProvider.php:110
 msgid "Dismiss"
 msgstr ""
 
-#: classes/Discovery/Communications.php:93
+#: classes/Discovery/Communications.php:92
 msgid "Personalize Your Enquiry Emails with VuloMail!"
 msgstr ""
 
-#: classes/Discovery/Communications.php:94
+#: classes/Discovery/Communications.php:93
 msgid "Make every enquiry email reflect your brand! Install and activate VuloMail to customize email templates and create a consistent, professional communication experience for your customers."
 msgstr ""
 
-#: classes/Discovery/Communications.php:99
+#: classes/Discovery/Communications.php:98
 msgid "VuloMail"
 msgstr ""
 
 #: classes/Discovery/Communications.php:144
-msgid "CatalogX Pro needs an update"
+msgid "CatalogX Pro is turned off"
 msgstr ""
 
 #. translators: %s: Minimum required CatalogX Pro version.
 #: classes/Discovery/Communications.php:147
 #, php-format
-msgid "This version of CatalogX needs CatalogX Pro %s or later. Update Pro to keep every feature working."
+msgid "This version of CatalogX needs CatalogX Pro %s or later. Update CatalogX Pro to turn it back on."
 msgstr ""
 
 #: classes/Discovery/Communications.php:155
@@ -208,536 +208,536 @@ msgstr ""
 msgid "Explore CatalogX Pro"
 msgstr ""
 
-#: classes/FrontendScripts.php:520
+#: classes/FrontendScripts.php:518
 msgid "This field is required"
 msgstr ""
 
-#: classes/FrontendScripts.php:521
+#: classes/FrontendScripts.php:519
 msgid "Invalid email format"
 msgstr ""
 
-#: classes/FrontendScripts.php:532
+#: classes/FrontendScripts.php:530
 msgid "No more product in Quote list!"
 msgstr ""
 
-#: classes/Integrations/VuloForm/Migration.php:79
-#: classes/Integrations/VuloForm/Templates.php:36
+#: classes/Integrations/VuloForm/Migration.php:81
+#: classes/Integrations/VuloForm/Templates.php:38
 #: assets/js/block/enquiry-form/index.js:1
 msgid "Send enquiry"
 msgstr ""
 
-#: classes/Integrations/VuloForm/Migration.php:80
+#: classes/Integrations/VuloForm/Migration.php:82
 #: assets/js/index.js:1
 msgid "Enquiry form"
 msgstr ""
 
-#: classes/Integrations/VuloForm/Templates.php:40
+#: classes/Integrations/VuloForm/Templates.php:42
 msgid "Enquiry form (CatalogX)"
 msgstr ""
 
-#: classes/Integrations/VuloForm/Templates.php:41
+#: classes/Integrations/VuloForm/Templates.php:43
 msgid "Name, email and a message for a product enquiry."
 msgstr ""
 
-#: classes/Integrations/VuloForm/Templates.php:51
-#: classes/Integrations/VuloMail/Templates.php:159
-#: classes/Integrations/VuloMail/Templates.php:203
+#: classes/Integrations/VuloForm/Templates.php:53
+#: classes/Integrations/VuloMail/Templates.php:161
+#: classes/Integrations/VuloMail/Templates.php:205
 #: assets/js/block/enquiry-form/index.js:1
 #: assets/js/index.js:1
 msgid "Name"
 msgstr ""
 
-#: classes/Integrations/VuloForm/Templates.php:58
-#: classes/Integrations/VuloMail/Templates.php:92
-#: classes/Integrations/VuloMail/Templates.php:115
-#: classes/Integrations/VuloMail/Templates.php:161
-#: classes/Integrations/VuloMail/Templates.php:181
-#: classes/Integrations/VuloMail/Templates.php:205
-#: classes/Integrations/VuloMail/Templates.php:253
+#: classes/Integrations/VuloForm/Templates.php:60
+#: classes/Integrations/VuloMail/Templates.php:94
+#: classes/Integrations/VuloMail/Templates.php:117
+#: classes/Integrations/VuloMail/Templates.php:163
+#: classes/Integrations/VuloMail/Templates.php:183
+#: classes/Integrations/VuloMail/Templates.php:207
+#: classes/Integrations/VuloMail/Templates.php:255
 #: assets/js/block/enquiry-form/index.js:1
 #: assets/js/index.js:1
 msgid "Email"
 msgstr ""
 
-#: classes/Integrations/VuloForm/Templates.php:65
+#: classes/Integrations/VuloForm/Templates.php:67
 msgid "Phone (optional)"
 msgstr ""
 
-#: classes/Integrations/VuloForm/Templates.php:72
-#: classes/Integrations/VuloMail/Templates.php:94
-#: classes/Integrations/VuloMail/Templates.php:117
-#: classes/Integrations/VuloMail/Templates.php:139
-#: classes/Integrations/VuloMail/Templates.php:163
-#: classes/Integrations/VuloMail/Templates.php:183
-#: classes/Integrations/VuloMail/Templates.php:207
+#: classes/Integrations/VuloForm/Templates.php:74
+#: classes/Integrations/VuloMail/Templates.php:96
+#: classes/Integrations/VuloMail/Templates.php:119
+#: classes/Integrations/VuloMail/Templates.php:141
+#: classes/Integrations/VuloMail/Templates.php:165
+#: classes/Integrations/VuloMail/Templates.php:185
+#: classes/Integrations/VuloMail/Templates.php:209
 #: assets/js/index.js:1
 msgid "Message"
 msgstr ""
 
-#: classes/Integrations/VuloForm/Templates.php:99
-#: classes/Integrations/VuloMail/Templates.php:88
-#: classes/Integrations/VuloMail/Templates.php:111
-#: classes/Integrations/VuloMail/Templates.php:157
-#: classes/Integrations/VuloMail/Templates.php:201
-#: classes/Integrations/VuloMail/Templates.php:225
-#: classes/Integrations/VuloMail/Templates.php:247
+#: classes/Integrations/VuloForm/Templates.php:101
+#: classes/Integrations/VuloMail/Templates.php:90
+#: classes/Integrations/VuloMail/Templates.php:113
+#: classes/Integrations/VuloMail/Templates.php:159
+#: classes/Integrations/VuloMail/Templates.php:203
+#: classes/Integrations/VuloMail/Templates.php:227
+#: classes/Integrations/VuloMail/Templates.php:249
 #: assets/js/block/quote-cart/index.js:1
 #: assets/js/block/quote-cart/view.js:1
 #: assets/js/index.js:1
 msgid "Product"
 msgstr ""
 
-#: classes/Integrations/VuloForm/Templates.php:106
-#: classes/Integrations/VuloMail/Templates.php:249
+#: classes/Integrations/VuloForm/Templates.php:108
+#: classes/Integrations/VuloMail/Templates.php:251
 #: assets/js/block/quote-cart/index.js:1
 #: assets/js/block/quote-cart/view.js:1
 #: assets/js/index.js:1
 msgid "Quantity"
 msgstr ""
 
-#: classes/Integrations/VuloForm/Templates.php:112
+#: classes/Integrations/VuloForm/Templates.php:114
 #: assets/js/index.js:1
 msgid "User"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:71
+#: classes/Integrations/VuloMail/Templates.php:73
 msgid "New enquiry for {product_name} from {user_name}"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:77
+#: classes/Integrations/VuloMail/Templates.php:79
 msgid "Enquiry notification"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:78
+#: classes/Integrations/VuloMail/Templates.php:80
 msgid "Sent to the site owner (and vendor, if MultiVendorX is active) when a customer sends a product enquiry."
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:80
-#: classes/Integrations/VuloMail/Templates.php:104
-#: classes/Integrations/VuloMail/Templates.php:127
-#: classes/Integrations/VuloMail/Templates.php:149
-#: classes/Integrations/VuloMail/Templates.php:171
-#: classes/Integrations/VuloMail/Templates.php:193
-#: classes/Integrations/VuloMail/Templates.php:217
+#: classes/Integrations/VuloMail/Templates.php:82
+#: classes/Integrations/VuloMail/Templates.php:106
+#: classes/Integrations/VuloMail/Templates.php:129
+#: classes/Integrations/VuloMail/Templates.php:151
+#: classes/Integrations/VuloMail/Templates.php:173
+#: classes/Integrations/VuloMail/Templates.php:195
+#: classes/Integrations/VuloMail/Templates.php:219
 #: assets/js/index.js:1
 msgid "Enquiry"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:84
-#: classes/Integrations/VuloMail/Templates.php:197
+#: classes/Integrations/VuloMail/Templates.php:86
+#: classes/Integrations/VuloMail/Templates.php:199
 msgid "New enquiry"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:85
+#: classes/Integrations/VuloMail/Templates.php:87
 msgid "You have a new product enquiry"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:86
-#: classes/Integrations/VuloMail/Templates.php:109
-#: classes/Integrations/VuloMail/Templates.php:132
-#: classes/Integrations/VuloMail/Templates.php:154
-#: classes/Integrations/VuloMail/Templates.php:177
-#: classes/Integrations/VuloMail/Templates.php:199
+#: classes/Integrations/VuloMail/Templates.php:88
+#: classes/Integrations/VuloMail/Templates.php:111
+#: classes/Integrations/VuloMail/Templates.php:134
+#: classes/Integrations/VuloMail/Templates.php:156
+#: classes/Integrations/VuloMail/Templates.php:179
+#: classes/Integrations/VuloMail/Templates.php:201
 msgid "Hi {user_name},"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:87
+#: classes/Integrations/VuloMail/Templates.php:89
 msgid "Someone is interested in {product_name}. Here is everything you need to follow up."
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:90
-#: classes/Integrations/VuloMail/Templates.php:113
-#: classes/Integrations/VuloMail/Templates.php:179
-#: classes/Integrations/VuloMail/Templates.php:252
+#: classes/Integrations/VuloMail/Templates.php:92
+#: classes/Integrations/VuloMail/Templates.php:115
+#: classes/Integrations/VuloMail/Templates.php:181
+#: classes/Integrations/VuloMail/Templates.php:254
 msgid "Customer"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:97
+#: classes/Integrations/VuloMail/Templates.php:99
 msgid "You are receiving this email because product enquiries are enabled on your store."
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:101
+#: classes/Integrations/VuloMail/Templates.php:103
 msgid "Enquiry notification (card style)"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:102
+#: classes/Integrations/VuloMail/Templates.php:104
 msgid "Same enquiry notification, with a soft hero panel and stacked detail cards."
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:108
-#: classes/Integrations/VuloMail/Templates.php:153
-#: classes/Integrations/VuloMail/Templates.php:198
+#: classes/Integrations/VuloMail/Templates.php:110
+#: classes/Integrations/VuloMail/Templates.php:155
+#: classes/Integrations/VuloMail/Templates.php:200
 msgid "New product enquiry"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:110
+#: classes/Integrations/VuloMail/Templates.php:112
 msgid "A customer has asked about {product_name}. Their details are below."
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:120
+#: classes/Integrations/VuloMail/Templates.php:122
 msgid "Reply to the customer directly to follow up on this enquiry."
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:124
+#: classes/Integrations/VuloMail/Templates.php:126
 msgid "Enquiry notification (purple banner)"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:125
+#: classes/Integrations/VuloMail/Templates.php:127
 msgid "Same enquiry notification, with a bold indigo hero banner."
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:131
+#: classes/Integrations/VuloMail/Templates.php:133
 msgid "New enquiry received"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:133
+#: classes/Integrations/VuloMail/Templates.php:135
 msgid "A customer has submitted a new enquiry for {product_name}. Please review the details below."
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:134
+#: classes/Integrations/VuloMail/Templates.php:136
 msgid "Enquiry details"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:135
+#: classes/Integrations/VuloMail/Templates.php:137
 msgid "Customer name"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:137
+#: classes/Integrations/VuloMail/Templates.php:139
 msgid "Email address"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:142
+#: classes/Integrations/VuloMail/Templates.php:144
 msgid "This is an automated notification."
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:146
+#: classes/Integrations/VuloMail/Templates.php:148
 msgid "Enquiry notification (minimal)"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:147
+#: classes/Integrations/VuloMail/Templates.php:149
 msgid "Same enquiry notification, typography only with no colored backgrounds."
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:155
+#: classes/Integrations/VuloMail/Templates.php:157
 msgid "A customer has submitted an enquiry for {product_name}."
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:168
+#: classes/Integrations/VuloMail/Templates.php:170
 msgid "Enquiry notification (alert badge)"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:169
+#: classes/Integrations/VuloMail/Templates.php:171
 msgid "Same enquiry notification, with an orange \"new\" alert strip and timestamp."
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:175
+#: classes/Integrations/VuloMail/Templates.php:177
 msgid "● New enquiry  ·  Received {date_time}"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:176
+#: classes/Integrations/VuloMail/Templates.php:178
 msgid "Product enquiry for {product_name}"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:178
+#: classes/Integrations/VuloMail/Templates.php:180
 msgid "A customer is waiting to hear back from you. Here is what they sent."
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:186
+#: classes/Integrations/VuloMail/Templates.php:188
 msgid "This is an automated notification. Please do not reply to this email — reply to the customer at {user_email} instead."
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:190
+#: classes/Integrations/VuloMail/Templates.php:192
 msgid "Enquiry notification (accent sidebar)"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:191
+#: classes/Integrations/VuloMail/Templates.php:193
 msgid "Same enquiry notification, as a key/value sheet with a tinted label column."
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:200
+#: classes/Integrations/VuloMail/Templates.php:202
 msgid "A customer has submitted an enquiry for {product_name}. Here are the full details."
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:210
+#: classes/Integrations/VuloMail/Templates.php:212
 msgid "Sent automatically when a customer submits a product enquiry."
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:214
+#: classes/Integrations/VuloMail/Templates.php:216
 msgid "Enquiry report"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:215
+#: classes/Integrations/VuloMail/Templates.php:217
 msgid "Periodic report of product enquiries, sent to the site admin."
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:219
+#: classes/Integrations/VuloMail/Templates.php:221
 msgid "Your enquiry report: {start_date} – {end_date}"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:221
+#: classes/Integrations/VuloMail/Templates.php:223
 msgid "Your enquiry summary"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:222
+#: classes/Integrations/VuloMail/Templates.php:224
 msgid "Reporting period: {start_date} – {end_date}"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:223
+#: classes/Integrations/VuloMail/Templates.php:225
 msgid "Here is how many enquiries each of your products received during this period."
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:227
+#: classes/Integrations/VuloMail/Templates.php:229
 #: assets/js/index.js:1
 msgid "Enquiries"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:231
+#: classes/Integrations/VuloMail/Templates.php:233
 msgid "This report is generated automatically by CatalogX."
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:235
+#: classes/Integrations/VuloMail/Templates.php:237
 msgid "New quote request"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:236
+#: classes/Integrations/VuloMail/Templates.php:238
 msgid "Sent to the site admin when a customer submits a quote request."
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:238
+#: classes/Integrations/VuloMail/Templates.php:240
 #: assets/js/index.js:1
 msgid "Quote"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:240
+#: classes/Integrations/VuloMail/Templates.php:242
 msgid "New quote request from {customer_name}"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:242
+#: classes/Integrations/VuloMail/Templates.php:244
 msgid "● New quote request"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:243
+#: classes/Integrations/VuloMail/Templates.php:245
 msgid "{customer_name} is requesting a quote"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:244
+#: classes/Integrations/VuloMail/Templates.php:246
 msgid "Review the requested products below and send your best price to the customer."
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:245
+#: classes/Integrations/VuloMail/Templates.php:247
 msgid "Requested products"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:255
+#: classes/Integrations/VuloMail/Templates.php:257
 msgid "Phone"
 msgstr ""
 
-#: classes/Integrations/VuloMail/Templates.php:259
+#: classes/Integrations/VuloMail/Templates.php:261
 msgid "You are receiving this email because quote requests are enabled on your store."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Dashboard.php:67
+#: classes/RestAPI/Controllers/Dashboard.php:69
 msgid "Length of the reporting period, in days."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Dashboard.php:139
+#: classes/RestAPI/Controllers/Dashboard.php:141
 msgid "Could not load the dashboard."
 msgstr ""
 
 #. translators: 1: product name, 2: number of other products.
-#: classes/RestAPI/Controllers/Dashboard.php:573
+#: classes/RestAPI/Controllers/Dashboard.php:575
 #, php-format
 msgid "%1$s + %2$d more"
 msgstr ""
 
-#: classes/RestAPI/Controllers/Settings.php:121
-#: classes/RestAPI/Controllers/Settings.php:139
+#: classes/RestAPI/Controllers/Settings.php:119
+#: classes/RestAPI/Controllers/Settings.php:137
 msgid "Settings Saved"
 msgstr ""
 
-#: classes/SetupWizard.php:37
+#: classes/SetupWizard.php:34
 msgid "CatalogX Setup"
 msgstr ""
 
-#: classes/Utill.php:253
+#: classes/Utill.php:251
 msgid "Invalid nonce."
 msgstr ""
 
-#: classes/Utill.php:346
+#: classes/Utill.php:344
 msgid "Unexpected server error."
 msgstr ""
 
-#: modules/Catalog/Admin.php:44
+#: modules/Catalog/Admin.php:42
 #: assets/js/index.js:1
 msgid "Catalog"
 msgstr ""
 
-#: modules/Catalog/Admin.php:71
+#: modules/Catalog/Admin.php:69
 msgid "Additional Product Details"
 msgstr ""
 
-#: modules/Catalog/Admin.php:72
+#: modules/Catalog/Admin.php:70
 msgid "Enter extra information about the product to display on the single product page. Useful for highlighting unique features, usage tips, or care instructions."
 msgstr ""
 
-#: modules/Enquiry/Ajax.php:33
+#: modules/Enquiry/Ajax.php:31
 msgid "Security check failed."
 msgstr ""
 
-#: modules/Enquiry/Cron.php:43
+#: modules/Enquiry/Cron.php:41
 #: assets/js/index.js:1
 msgid "Every 2 weeks"
 msgstr ""
 
-#: modules/Enquiry/Cron.php:48
+#: modules/Enquiry/Cron.php:46
 #: assets/js/index.js:1
 msgid "Monthly"
 msgstr ""
 
-#: modules/Enquiry/Cron.php:53
+#: modules/Enquiry/Cron.php:51
 #: assets/js/index.js:1
 msgid "Quarterly"
 msgstr ""
 
-#: modules/Enquiry/Rest.php:126
+#: modules/Enquiry/Rest.php:124
 msgid "Enquiries are not available for your account."
 msgstr ""
 
-#: modules/Enquiry/Rest.php:131
+#: modules/Enquiry/Rest.php:129
 msgid "Enquiries are not available for one or more of these products."
 msgstr ""
 
-#: modules/Enquiry/Rest.php:274
+#: modules/Enquiry/Rest.php:272
 msgid "MULTIPLE PRODUCTS"
 msgstr ""
 
-#: modules/Enquiry/Rest.php:311
+#: modules/Enquiry/Rest.php:309
 msgid "Enquiry sent successfully"
 msgstr ""
 
-#: modules/Quote/Admin.php:34
-#: modules/Quote/Admin.php:104
+#: modules/Quote/Admin.php:32
+#: modules/Quote/Admin.php:102
 msgctxt "Order status"
 msgid "New Quote Request"
 msgstr ""
 
 #. translators: %s: Number of order status as new quote.
-#: modules/Quote/Admin.php:40
+#: modules/Quote/Admin.php:38
 #, php-format
 msgid "New Quote Request <span class=\"count\">(%s)</span>"
 msgid_plural "New Quote Requests <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: modules/Quote/Admin.php:47
-#: modules/Quote/Admin.php:105
+#: modules/Quote/Admin.php:45
+#: modules/Quote/Admin.php:103
 msgctxt "Order status"
 msgid "Pending Quote"
 msgstr ""
 
 #. translators: %s: Number of order status as pending quote.
-#: modules/Quote/Admin.php:53
+#: modules/Quote/Admin.php:51
 #, php-format
 msgid "Pending Quote <span class=\"count\">(%s)</span>"
 msgid_plural "Pending Quote <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: modules/Quote/Admin.php:60
-#: modules/Quote/Admin.php:106
+#: modules/Quote/Admin.php:58
+#: modules/Quote/Admin.php:104
 msgctxt "Order status"
 msgid "Expired Quote"
 msgstr ""
 
 #. translators: %s: Number of order status as expired quote.
-#: modules/Quote/Admin.php:66
+#: modules/Quote/Admin.php:64
 #, php-format
 msgid "Expired Quote <span class=\"count\">(%s)</span>"
 msgid_plural "Expired Quotes <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: modules/Quote/Admin.php:73
-#: modules/Quote/Admin.php:107
+#: modules/Quote/Admin.php:71
+#: modules/Quote/Admin.php:105
 msgctxt "Order status"
 msgid "Accepted Quote"
 msgstr ""
 
 #. translators: %s: Number of order status as accepted quote.
-#: modules/Quote/Admin.php:79
+#: modules/Quote/Admin.php:77
 #, php-format
 msgid "Accepted Quote <span class=\"count\">(%s)</span>"
 msgid_plural "Accepted Quote <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: modules/Quote/Admin.php:86
-#: modules/Quote/Admin.php:108
+#: modules/Quote/Admin.php:84
+#: modules/Quote/Admin.php:106
 msgctxt "Order status"
 msgid "Rejected Quote"
 msgstr ""
 
 #. translators: %s: Number of order status as rejected quote.
-#: modules/Quote/Admin.php:92
+#: modules/Quote/Admin.php:90
 #, php-format
 msgid "Rejected Quote <span class=\"count\">(%s)</span>"
 msgid_plural "Rejected Quote <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: modules/Quote/Module.php:92
+#: modules/Quote/Module.php:90
 msgid "My Quote"
 msgstr ""
 
-#: modules/Quote/QuoteAdd.php:94
+#: modules/Quote/QuoteAdd.php:92
 msgid "Error occurred while adding product to Request a Quote list."
 msgstr ""
 
-#: modules/Quote/QuoteAdd.php:103
+#: modules/Quote/QuoteAdd.php:101
 msgid "Product added to quote list."
 msgstr ""
 
-#: modules/Quote/QuoteAdd.php:108
+#: modules/Quote/QuoteAdd.php:106
 msgid "Product already in your quote list."
 msgstr ""
 
-#: modules/Quote/QuoteCart.php:193
+#: modules/Quote/QuoteCart.php:191
 msgid "Quote cart updated!"
 msgstr ""
 
-#: modules/Quote/QuoteCart.php:198
+#: modules/Quote/QuoteCart.php:196
 msgid "Invalid products payload. Expected a non-empty array."
 msgstr ""
 
-#: modules/Quote/QuoteCart.php:207
+#: modules/Quote/QuoteCart.php:205
 msgid "Each product must contain key and quantity."
 msgstr ""
 
-#: modules/Quote/QuoteCart.php:218
+#: modules/Quote/QuoteCart.php:216
 msgid "Quantity must be a positive integer."
 msgstr ""
 
-#: modules/Quote/QuoteCart.php:252
+#: modules/Quote/QuoteCart.php:250
 msgid "Missing required parameter: key."
 msgstr ""
 
-#: modules/Quote/Quotes.php:82
+#: modules/Quote/Quotes.php:80
 msgid "Missing form data."
 msgstr ""
 
-#: modules/Quote/Quotes.php:98
+#: modules/Quote/Quotes.php:96
 msgid "Quotes are not available for your account."
 msgstr ""
 
-#: modules/Quote/Quotes.php:108
+#: modules/Quote/Quotes.php:106
 msgid "Quotes are not available for one or more of these products."
 msgstr ""
 
-#: modules/Quote/Quotes.php:121
+#: modules/Quote/Quotes.php:119
 msgid "Failed to create order."
 msgstr ""
 
-#: modules/Quote/Quotes.php:172
+#: modules/Quote/Quotes.php:170
 msgid "Unknown product"
 msgstr ""
 

@@ -6,6 +6,7 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
+    'VuloLabs\\PluginLifecycle\\' => array($vendorDir . '/vulolabs/plugin-lifecycle/src'),
     'VuloLabs\\Logging\\' => array($vendorDir . '/vulolabs/logging/src'),
     'VuloLabs\\Integrations\\' => array($vendorDir . '/vulolabs/integrations/src'),
     'VuloLabs\\Engagement\\' => array($vendorDir . '/vulolabs/engagement/src'),

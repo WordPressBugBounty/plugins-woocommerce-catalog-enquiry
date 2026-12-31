@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5698322f51609a5191a97634f7e3f8f7",
+    "content-hash": "b5f317f5363f1b12e7261661b2bb4db9",
     "packages": [
         {
             "name": "vulolabs/engagement",
@@ -85,6 +85,33 @@
                 "GPL-2.0-or-later"
             ],
             "description": "Shared file-based debug logger and REST log viewer for vulolabs plugins.",
+            "transport-options": {
+                "symlink": false,
+                "relative": false
+            }
+        },
+        {
+            "name": "vulolabs/plugin-lifecycle",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "/home/runner/work/vulolabs/vulolabs/packages/php/plugin-lifecycle",
+                "reference": "2974840cc703f36f548c8ce2748965066afa9cd5"
+            },
+            "require": {
+                "php": ">=7.4",
+                "vulolabs/engagement": "*"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "VuloLabs\\PluginLifecycle\\": "src/"
+                }
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "description": "Shared plugin-lifecycle toolkit: admin-confirmed deactivation/replacement workflows, plugin state detection, compatibility checks and dependency validation, and upgrade-lifecycle extension points - for every VuloLabs plugin.",
             "transport-options": {
                 "symlink": false,
                 "relative": false
@@ -2742,12 +2769,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/PHPCSStandards/PHP_CodeSniffer.git",
-                "reference": "9f2565222b1ff44a0d38a4a277c219bda988c4e2"
+                "reference": "d655d7de448273a19d999ed0a5101877848a513e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PHPCSStandards/PHP_CodeSniffer/zipball/9f2565222b1ff44a0d38a4a277c219bda988c4e2",
-                "reference": "9f2565222b1ff44a0d38a4a277c219bda988c4e2",
+                "url": "https://api.github.com/repos/PHPCSStandards/PHP_CodeSniffer/zipball/d655d7de448273a19d999ed0a5101877848a513e",
+                "reference": "d655d7de448273a19d999ed0a5101877848a513e",
                 "shasum": ""
             },
             "require": {
@@ -2813,8 +2840,8 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-12-21T02:01:39+00:00",
-            "published-time": "2026-12-21T02:01:44+00:00"
+            "time": "2026-12-31T10:07:41+00:00",
+            "published-time": "2026-12-31T10:07:46+00:00"
         },
         {
             "name": "symfony/console",

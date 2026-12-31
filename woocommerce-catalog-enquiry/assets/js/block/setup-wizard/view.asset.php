@@ -7,5 +7,5 @@
 		'wp-i18n',
 		'wp-polyfill'
 	),
-	'version' => 'ab99315d050ed89845bb'
+	'version' => '1e231771f8bc7eba6417'
 );

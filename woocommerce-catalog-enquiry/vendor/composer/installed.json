@@ -92,6 +92,36 @@
                 "relative": false
             },
             "install-path": "../vulolabs/logging"
+        },
+        {
+            "name": "vulolabs/plugin-lifecycle",
+            "version": "dev-main",
+            "version_normalized": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "/home/runner/work/vulolabs/vulolabs/packages/php/plugin-lifecycle",
+                "reference": "2974840cc703f36f548c8ce2748965066afa9cd5"
+            },
+            "require": {
+                "php": ">=7.4",
+                "vulolabs/engagement": "*"
+            },
+            "type": "library",
+            "installation-source": "dist",
+            "autoload": {
+                "psr-4": {
+                    "VuloLabs\\PluginLifecycle\\": "src/"
+                }
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "description": "Shared plugin-lifecycle toolkit: admin-confirmed deactivation/replacement workflows, plugin state detection, compatibility checks and dependency validation, and upgrade-lifecycle extension points - for every VuloLabs plugin.",
+            "transport-options": {
+                "symlink": false,
+                "relative": false
+            },
+            "install-path": "../vulolabs/plugin-lifecycle"
         }
     ],
     "dev": false,

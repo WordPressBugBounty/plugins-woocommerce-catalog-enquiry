@@ -63,4 +63,10 @@ return array(
     'VuloLabs\\Logging\\LogCleanup' => $vendorDir . '/vulolabs/logging/src/LogCleanup.php',
     'VuloLabs\\Logging\\Logger' => $vendorDir . '/vulolabs/logging/src/Logger.php',
     'VuloLabs\\Logging\\LogsController' => $vendorDir . '/vulolabs/logging/src/LogsController.php',
+    'VuloLabs\\PluginLifecycle\\Compatibility' => $vendorDir . '/vulolabs/plugin-lifecycle/src/Compatibility.php',
+    'VuloLabs\\PluginLifecycle\\Deactivation' => $vendorDir . '/vulolabs/plugin-lifecycle/src/Deactivation.php',
+    'VuloLabs\\PluginLifecycle\\Dependencies' => $vendorDir . '/vulolabs/plugin-lifecycle/src/Dependencies.php',
+    'VuloLabs\\PluginLifecycle\\PluginLifecycle' => $vendorDir . '/vulolabs/plugin-lifecycle/src/PluginLifecycle.php',
+    'VuloLabs\\PluginLifecycle\\Upgrade' => $vendorDir . '/vulolabs/plugin-lifecycle/src/Upgrade.php',
+    'VuloLabs\\PluginLifecycle\\UpgradeProtection' => $vendorDir . '/vulolabs/plugin-lifecycle/src/UpgradeProtection.php',
 );

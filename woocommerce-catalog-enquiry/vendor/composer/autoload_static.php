@@ -4,11 +4,12 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit5698322f51609a5191a97634f7e3f8f7
+class ComposerStaticInitb5f317f5363f1b12e7261661b2bb4db9
 {
     public static $prefixLengthsPsr4 = array (
         'V' =>
         array (
+            'VuloLabs\\PluginLifecycle\\' => 25,
             'VuloLabs\\Logging\\' => 17,
             'VuloLabs\\Integrations\\' => 22,
             'VuloLabs\\Engagement\\' => 20,
@@ -20,6 +21,10 @@ class ComposerStaticInit5698322f51609a5191a97634f7e3f8f7
     );
 
     public static $prefixDirsPsr4 = array (
+        'VuloLabs\\PluginLifecycle\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/vulolabs/plugin-lifecycle/src',
+        ),
         'VuloLabs\\Logging\\' =>
         array (
             0 => __DIR__ . '/..' . '/vulolabs/logging/src',
@@ -97,14 +102,20 @@ class ComposerStaticInit5698322f51609a5191a97634f7e3f8f7
         'VuloLabs\\Logging\\LogCleanup' => __DIR__ . '/..' . '/vulolabs/logging/src/LogCleanup.php',
         'VuloLabs\\Logging\\Logger' => __DIR__ . '/..' . '/vulolabs/logging/src/Logger.php',
         'VuloLabs\\Logging\\LogsController' => __DIR__ . '/..' . '/vulolabs/logging/src/LogsController.php',
+        'VuloLabs\\PluginLifecycle\\Compatibility' => __DIR__ . '/..' . '/vulolabs/plugin-lifecycle/src/Compatibility.php',
+        'VuloLabs\\PluginLifecycle\\Deactivation' => __DIR__ . '/..' . '/vulolabs/plugin-lifecycle/src/Deactivation.php',
+        'VuloLabs\\PluginLifecycle\\Dependencies' => __DIR__ . '/..' . '/vulolabs/plugin-lifecycle/src/Dependencies.php',
+        'VuloLabs\\PluginLifecycle\\PluginLifecycle' => __DIR__ . '/..' . '/vulolabs/plugin-lifecycle/src/PluginLifecycle.php',
+        'VuloLabs\\PluginLifecycle\\Upgrade' => __DIR__ . '/..' . '/vulolabs/plugin-lifecycle/src/Upgrade.php',
+        'VuloLabs\\PluginLifecycle\\UpgradeProtection' => __DIR__ . '/..' . '/vulolabs/plugin-lifecycle/src/UpgradeProtection.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit5698322f51609a5191a97634f7e3f8f7::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit5698322f51609a5191a97634f7e3f8f7::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit5698322f51609a5191a97634f7e3f8f7::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitb5f317f5363f1b12e7261661b2bb4db9::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitb5f317f5363f1b12e7261661b2bb4db9::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitb5f317f5363f1b12e7261661b2bb4db9::$classMap;
 
         }, null, ClassLoader::class);
     }
