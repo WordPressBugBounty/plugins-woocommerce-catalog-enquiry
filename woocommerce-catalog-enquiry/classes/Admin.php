@@ -39,7 +39,7 @@ class Admin {
      * @return void
      */
     public function enqueue_upgrade_menu_style() {
-        if ( Utill::is_khali_dabba() ) {
+        if ( Utill::catalogx_is_data_populated() ) {
             return;
         }
 
@@ -56,7 +56,7 @@ class Admin {
      */
     public function add_menus() {
 
-        add_menu_page(
+        $hook_suffix = add_menu_page(
             'CatalogX',
             'CatalogX',
             'manage_woocommerce',
@@ -68,32 +68,32 @@ class Admin {
 
         $submenu_items = array(
             'dashboard'        => array(
-                'name'     => __( 'Dashboard', 'catalogx' ),
+                'name'     => __( 'Dashboard', 'woocommerce-catalog-enquiry' ),
                 'subtab'   => '',
                 'priority' => 10,
             ),
             'enquiry-messages' => array(
-                'name'     => __( 'Enquiry Messages', 'catalogx' ),
+                'name'     => __( 'Enquiry Messages', 'woocommerce-catalog-enquiry' ),
                 'subtab'   => '',
                 'priority' => 20,
             ),
             'quote-requests'   => array(
-                'name'     => __( 'Quotation Requests', 'catalogx' ),
+                'name'     => __( 'Quotation Requests', 'woocommerce-catalog-enquiry' ),
                 'subtab'   => '',
                 'priority' => 30,
             ),
             'wholesale-users'  => array(
-                'name'     => __( 'Wholesale Users', 'catalogx' ),
+                'name'     => __( 'Wholesale Users', 'woocommerce-catalog-enquiry' ),
                 'subtab'   => '',
                 'priority' => 40,
             ),
             'rules'            => array(
-                'name'     => __( 'Dynamic Pricing Rules', 'catalogx' ),
+                'name'     => __( 'Dynamic Pricing Rules', 'woocommerce-catalog-enquiry' ),
                 'subtab'   => '',
                 'priority' => 50,
             ),
             'settings'         => array(
-                'name'     => __( 'Settings', 'catalogx' ),
+                'name'     => __( 'Settings', 'woocommerce-catalog-enquiry' ),
                 'subtab'   => 'pages-shortcodes',
                 'priority' => 60,
             ),
@@ -122,11 +122,11 @@ class Admin {
             );
         }
 
-        if ( ! Utill::is_khali_dabba() ) {
+        if ( ! Utill::catalogx_is_data_populated() ) {
             add_submenu_page(
                 'catalogx',
-                __( 'Upgrade to Pro', 'catalogx' ),
-                '<div class="upgrade-to-pro"><i style="margin-right: 0.25rem" class="dashicons dashicons-awards"></i>' . __( 'Upgrade to pro', 'catalogx' ) . '</div>',
+                __( 'Upgrade to Pro', 'woocommerce-catalog-enquiry' ),
+                '<div class="upgrade-to-pro"><i style="margin-right: 0.25rem" class="dashicons dashicons-awards"></i>' . __( 'Upgrade to pro', 'woocommerce-catalog-enquiry' ) . '</div>',
                 'manage_woocommerce',
                 'catalogx-upgrade',
                 array( $this, 'handle_external_redirects' )
@@ -134,6 +134,19 @@ class Admin {
         }
 
         remove_submenu_page( 'catalogx', 'catalogx' );
+
+        // Removing the submenu above means get_admin_page_title() can no longer match this
+        // page's slug against any submenu entry, so core's $title global is left null - set it
+        // ourselves before admin-header.php runs its strip_tags( $title ).
+        add_action(
+            "load-{$hook_suffix}",
+            function () {
+                global $title;
+                if ( empty( $title ) ) {
+                    $title = __( 'CatalogX', 'woocommerce-catalog-enquiry' );
+                }
+            }
+        );
     }
 
     /**
@@ -151,18 +164,21 @@ class Admin {
      * @return void
      */
     public function enqueue_admin_script() {
+        $screen = get_current_screen();
 
-        if ( get_current_screen()->id === 'toplevel_page_catalogx' ) {
-            wp_enqueue_script( 'wp-element' );
-            wp_enqueue_editor();
-            // Support for media.
-            wp_enqueue_media();
-            FrontendScripts::enqueue_admin_assets();
-            FrontendScripts::enqueue_script( 'catalogx-vendor-script' );
-            FrontendScripts::enqueue_script( 'catalogx-admin-script' );
-            FrontendScripts::enqueue_style( 'catalogx-index-style' );
-            FrontendScripts::localize_scripts( 'catalogx-admin-script' );
+        if ( ! $screen || 'toplevel_page_catalogx' !== $screen->id ) {
+            return;
         }
+
+        wp_enqueue_script( 'wp-element' );
+        wp_enqueue_editor();
+        // Support for media.
+        wp_enqueue_media();
+        FrontendScripts::enqueue_admin_assets();
+        FrontendScripts::enqueue_script( 'catalogx-vendor-script' );
+        FrontendScripts::enqueue_script( 'catalogx-admin-script' );
+        FrontendScripts::enqueue_style( 'catalogx-index-style' );
+        FrontendScripts::localize_scripts( 'catalogx-admin-script' );
     }
 
     /**

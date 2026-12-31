@@ -34,7 +34,8 @@ class SetupWizard {
      * @return void
      */
     public function admin_menus() {
-        add_dashboard_page( '', '', 'manage_options', 'catalogx-setup', array( $this, 'render_setup_wizard' ) );
+        add_dashboard_page( __( 'CatalogX Setup', 'woocommerce-catalog-enquiry' ), __( 'CatalogX Setup', 'woocommerce-catalog-enquiry' ), 'manage_options', 'catalogx-setup', array( $this, 'render_setup_wizard' ) );
+        remove_submenu_page( 'index.php', 'catalogx-setup' );
     }
 
     /**
@@ -57,15 +58,15 @@ class SetupWizard {
     public function admin_scripts() {
         $current_screen = get_current_screen();
 
-        if ( 'dashboard_page_catalogx-setup' === $current_screen->id ) {
+        if ( $current_screen && 'dashboard_page_catalogx-setup' === $current_screen->id ) {
             FrontendScripts::enqueue_admin_assets();
             FrontendScripts::enqueue_script( 'catalogx-vendor-script' );
             wp_enqueue_script( 'setup-wizard-script', FrontendScripts::get_asset_path() . 'js/block/setup-wizard/view.js', array( 'jquery', 'jquery-blockui', 'wp-element', 'wp-i18n', 'react-jsx-runtime' ), Catalogx()->version, true );
-            wp_set_script_translations( 'setup-wizard-script', 'catalogx' );
+            wp_set_script_translations( 'setup-wizard-script', 'woocommerce-catalog-enquiry' );
             wp_enqueue_style( 'setup-wizard-style', FrontendScripts::get_asset_path() . 'styles/block/setup-wizard/view.css', array(), Catalogx()->version );
             wp_localize_script(
                 'setup-wizard-script',
-                'appLocalizer',
+                'catalogxAppLocalizer',
                 array(
 					'apiUrl'       => untrailingslashit( get_rest_url() ),
 					'nonce'        => wp_create_nonce( 'wp_rest' ),

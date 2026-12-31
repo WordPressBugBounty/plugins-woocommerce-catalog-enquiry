@@ -1,15 +1,16 @@
 === CatalogX Product Catalog, Product Enquiry & Quotes for WooCommerce ===
-Contributors: wcmp
-Tags: product catalog mode , product enquiry for woocommerce, request a quote, b2b ,  wholesale pricing
-Donate link: https://multivendorx.com/donate?utm_source=wporg&utm_medium=plugindescription&utm_campaign=catalogxwporg
-Requires at least: 6.4.0
-Tested up to: 7.1.5
+Contributors: wcmp, vulolabs
+Tags: product catalog mode, product enquiry for woocommerce, request a quote, b2b, wholesale pricing
+Donate link: https://vulolabs.com/donate?utm_source=wporg&utm_medium=plugindescription&utm_campaign=catalogxwporg
+Requires at least: 6.4
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 6.2.0
+Stable tag: 6.2.4
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 WooCommerce Product Catalog, product enquiry, and request a quote plugin. Hide prices, disable cart, and collect enquiries easily.
+
 == Description ==
 = WOOCOMMERCE CATALOG PLUGIN FOR WORDPRESS – WITH PRODUCT ENQUIRY & REQUEST A QUOTE =
 Easily switch your WooCommerce store to catalog mode and enable product enquiry and quote request functionality - no coding required.
@@ -215,6 +216,21 @@ Answer: Yes, you can achieve this by using the exclusion settings to exclude pro
 
 =How can I display the enquiry button only for out-of-stock products?=
 Answer: Simply enable the 'Product Enquiry Button When Product is Out Of Stock' option to activate the enquiry button for out-of-stock products.
+
+== Source Code ==
+
+The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `modules/`/`block/` bundles) is compiled with webpack. Its human-readable source - everything under `src/`, plus `webpack.config.js` and the build command (`pnpm build`, see `package.json`) - is public:
+
+[Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/catalogx) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/catalogx/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/catalogx/docs/user)
+
+== External services ==
+
+= Usage diagnostics (optional) =
+
+With your opt-in, we share basic diagnostics (site URL, admin name/email, active/inactive plugins, theme, PHP/WP/DB version, hosting type, catalog/enquiry config) with VuloCloud (VuloLabs) to improve CatalogX. No customer enquiry data is collected. Nothing is sent without consent.
+
+* Service: VuloCloud (operated by VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
+
 == Screenshots ==
 
 1. Catalog Mode in action
@@ -226,6 +242,20 @@ Answer: Simply enable the 'Product Enquiry Button When Product is Out Of Stock' 
 7. Enquiry Dashboard
 
 == Changelog ==
+
+= 6.2.4 - 2026-12-22 =
+* Added     - Compatibility with WooCommerce 11.4.1.
+
+= 6.2.3 - 2026-12-14 =
+* Fixed     - Performance issue where WordPress rewrite rules were flushed on every request instead of once after activation.
+* Updated   - Prefixed internal JavaScript global and WordPress filter/hook names to avoid naming collisions with other plugins.
+
+= 6.2.2 - 2026-12-09 =
+* Added     - Compatibility of WordPress 7.2.
+
+= 6.2.1 - 2026-12-02 =
+* Updated   - Basic form fields stay built into this plugin; advanced form fields and customisation are supported via VuloForm.
+* Updated   - Email customisation is supported via VuloMail; basic emails still send via plain wp_mail() when it isn't installed.
 
 = 6.2.0 - 2026-11-30 =
 * Added     - Compatibility of WordPress 7.1.5.

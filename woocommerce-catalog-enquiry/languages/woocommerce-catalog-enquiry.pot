@@ -1,40 +1,40 @@
 # Copyright (c) 2026 CatalogX Inc. All Rights Reserved.
 msgid ""
 msgstr ""
-"Project-Id-Version: CatalogX — Catalog Mode, Enquiry & Quotes for WooCommerce 6.2.0\n"
-"Report-Msgid-Bugs-To: https://catalogx.com/contact/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=catalogx\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T13:52:16+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: catalogx\n"
+"POT-Creation-Date: 2026-12-30T07:02:42+00:00\n"
+"Project-Id-Version: CatalogX — Catalog Mode, Enquiry & Quotes for WooCommerce 6.2.4\n"
+"Report-Msgid-Bugs-To: https://catalogx.com/contact/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=catalogx\n"
+"X-Domain: woocommerce-catalog-enquiry\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: Woocommerce_Catalog_Enquiry.php
+#: Woocommerce_Catalog_Enquiry.php:3
 msgid "CatalogX — Catalog Mode, Enquiry & Quotes for WooCommerce"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: Woocommerce_Catalog_Enquiry.php
+#: Woocommerce_Catalog_Enquiry.php:4
 msgid "https://catalogx.com/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=catalogx"
 msgstr ""
 
 #. Description of the plugin
-#: Woocommerce_Catalog_Enquiry.php
+#: Woocommerce_Catalog_Enquiry.php:5
 msgid "Convert your WooCommerce store into a catalog website in a click."
 msgstr ""
 
 #. Author of the plugin
-#: Woocommerce_Catalog_Enquiry.php
+#: Woocommerce_Catalog_Enquiry.php:7
 msgid "VuloLabs"
 msgstr ""
 
 #. Author URI of the plugin
-#: Woocommerce_Catalog_Enquiry.php
+#: Woocommerce_Catalog_Enquiry.php:8
 msgid "https://vulolabs.com/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=catalogx"
 msgstr ""
 
@@ -64,15 +64,15 @@ msgid "Dynamic Pricing Rules"
 msgstr ""
 
 #: classes/Admin.php:96
-#: classes/Communications.php:75
+#: classes/Communications.php:70
 #: assets/js/index.js:1
 msgid "Settings"
 msgstr ""
 
 #: classes/Admin.php:128
-#: classes/Communications.php:86
-#: classes/Communications.php:122
-#: classes/Communications.php:123
+#: classes/Communications.php:81
+#: classes/Communications.php:117
+#: classes/Communications.php:118
 #: assets/js/index.js:1
 msgid "Upgrade to Pro"
 msgstr ""
@@ -81,106 +81,153 @@ msgstr ""
 msgid "Upgrade to pro"
 msgstr ""
 
-#: classes/CatalogX.php:120
+#: classes/Admin.php:146
+#: classes/Integrations/VuloForm/Templates.php:43
+#: classes/Integrations/VuloMail/Templates.php:58
+#: assets/js/block/setup-wizard/index.js:1
+#: assets/js/block/setup-wizard/view.js:1
+#: assets/js/index.js:1
+msgid "CatalogX"
+msgstr ""
+
+#: classes/CatalogX.php:123
 #: modules/Quote/Frontend.php:104
 #: assets/js/block/quote-button/index.js:1
 msgid "Add to Quote"
 msgstr ""
 
-#: classes/CatalogX.php:121
+#: classes/CatalogX.php:124
 #: modules/Quote/Frontend.php:105
 msgid "View Quote"
 msgstr ""
 
-#: classes/CatalogX.php:122
+#: classes/CatalogX.php:125
 #: modules/Enquiry/Frontend.php:121
-#: modules/Enquiry/Frontend.php:341
+#: modules/Enquiry/Frontend.php:335
 #: assets/js/block/enquiry-button/index.js:1
 msgid "Send an enquiry"
 msgstr ""
 
-#: classes/Communications.php:57
+#: classes/Communications.php:52
 msgid "Heads up!"
 msgstr ""
 
-#: classes/Communications.php:58
+#: classes/Communications.php:53
 msgid "6.0.0 is a major update. Make a full site backup before upgrading your marketplace to avoid any undesirable situations."
 msgstr ""
 
-#: classes/Communications.php:109
+#: classes/Communications.php:104
 msgid "Docs"
 msgstr ""
 
-#: classes/Communications.php:114
+#: classes/Communications.php:109
 #: assets/js/index.js:1
 msgid "Support"
 msgstr ""
 
-#: classes/Communications.php:149
-msgid "Improve your email deliverability with VuloMail"
-msgstr ""
-
-#: classes/Communications.php:150
-#: assets/js/index.js:1
-msgid "Free"
-msgstr ""
-
-#: classes/Communications.php:153
-msgid "Track outgoing emails, monitor email delivery, and quickly identify failed notifications with VuloMail."
-msgstr ""
-
-#: classes/Communications.php:159
-#: assets/js/index.js:1
-msgid "Install VuloMail"
-msgstr ""
-
-#: classes/Communications.php:162
-msgid "Learn more"
-msgstr ""
-
-#: classes/Communications.php:163
-#: assets/js/index.js:1
-msgid "(opens in a new tab)"
-msgstr ""
-
-#: classes/Core/QuoteCart.php:233
+#: classes/Core/QuoteCart.php:243
 msgid "Product added to quote cart."
 msgstr ""
 
-#: classes/Core/QuoteCart.php:238
+#: classes/Core/QuoteCart.php:248
 msgid "Product already added to quote cart."
 msgstr ""
 
-#: classes/FrontendScripts.php:521
+#: classes/Discovery/Communications.php:55
+msgid "Customize Your Enquiry Forms with VuloForm!"
+msgstr ""
+
+#: classes/Discovery/Communications.php:56
+msgid "Want to collect the information that matters most to your business? Install and activate VuloForm to access advanced form fields and customize your CatalogX product enquiry forms to match your business requirements."
+msgstr ""
+
+#: classes/Discovery/Communications.php:61
+msgid "VuloForm"
+msgstr ""
+
+#: classes/Discovery/Communications.php:64
+#: classes/Discovery/Communications.php:102
+#: assets/js/index.js:1
+msgid "Learn more"
+msgstr ""
+
+#: classes/Discovery/Communications.php:70
+#: classes/Discovery/Communications.php:108
+#: classes/Discovery/Communications.php:161
+#: classes/EngagementProvider.php:110
+msgid "Dismiss"
+msgstr ""
+
+#: classes/Discovery/Communications.php:93
+msgid "Personalize Your Enquiry Emails with VuloMail!"
+msgstr ""
+
+#: classes/Discovery/Communications.php:94
+msgid "Make every enquiry email reflect your brand! Install and activate VuloMail to customize email templates and create a consistent, professional communication experience for your customers."
+msgstr ""
+
+#: classes/Discovery/Communications.php:99
+msgid "VuloMail"
+msgstr ""
+
+#: classes/Discovery/Communications.php:144
+msgid "CatalogX Pro needs an update"
+msgstr ""
+
+#. translators: %s: Minimum required CatalogX Pro version.
+#: classes/Discovery/Communications.php:147
+#, php-format
+msgid "This version of CatalogX needs CatalogX Pro %s or later. Update Pro to keep every feature working."
+msgstr ""
+
+#: classes/Discovery/Communications.php:155
+msgid "Update now"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: classes/Discovery/Communications.php:194
+#, php-format
+msgid "Activate %s"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: classes/Discovery/Communications.php:203
+#, php-format
+msgid "Install %s"
+msgstr ""
+
+#: classes/EngagementProvider.php:97
+msgid "Explore more catalog capabilities"
+msgstr ""
+
+#: classes/EngagementProvider.php:98
+msgid "CatalogX Pro adds advanced enquiry/quote workflows, wholesale pricing rules and bulk tools."
+msgstr ""
+
+#: classes/EngagementProvider.php:104
+msgid "Explore CatalogX Pro"
+msgstr ""
+
+#: classes/FrontendScripts.php:520
 msgid "This field is required"
 msgstr ""
 
-#: classes/FrontendScripts.php:522
+#: classes/FrontendScripts.php:521
 msgid "Invalid email format"
 msgstr ""
 
-#: classes/FrontendScripts.php:533
+#: classes/FrontendScripts.php:532
 msgid "No more product in Quote list!"
-msgstr ""
-
-#. translators: %s: companion plugin slug, e.g. vulomail.
-#: classes/Integrations/PluginInstaller.php:50
-#, php-format
-msgid "%s could not be installed."
-msgstr ""
-
-#. translators: %s: error message.
-#: classes/Integrations/VuloForm/Integration.php:34
-#, php-format
-msgid "CatalogX could not automatically install the VuloForm plugin needed for its forms: %s. Please install and activate \"VuloForm\" manually from the Plugins screen."
 msgstr ""
 
 #: classes/Integrations/VuloForm/Migration.php:79
 #: classes/Integrations/VuloForm/Templates.php:36
+#: assets/js/block/enquiry-form/index.js:1
 msgid "Send enquiry"
 msgstr ""
 
 #: classes/Integrations/VuloForm/Migration.php:80
+#: assets/js/index.js:1
 msgid "Enquiry form"
 msgstr ""
 
@@ -192,17 +239,10 @@ msgstr ""
 msgid "Name, email and a message for a product enquiry."
 msgstr ""
 
-#: classes/Integrations/VuloForm/Templates.php:43
-#: classes/Integrations/VuloMail/Templates.php:58
-#: assets/js/block/setup-wizard/index.js:1
-#: assets/js/block/setup-wizard/view.js:1
-#: assets/js/index.js:1
-msgid "CatalogX"
-msgstr ""
-
 #: classes/Integrations/VuloForm/Templates.php:51
 #: classes/Integrations/VuloMail/Templates.php:159
 #: classes/Integrations/VuloMail/Templates.php:203
+#: assets/js/block/enquiry-form/index.js:1
 #: assets/js/index.js:1
 msgid "Name"
 msgstr ""
@@ -214,6 +254,7 @@ msgstr ""
 #: classes/Integrations/VuloMail/Templates.php:181
 #: classes/Integrations/VuloMail/Templates.php:205
 #: classes/Integrations/VuloMail/Templates.php:253
+#: assets/js/block/enquiry-form/index.js:1
 #: assets/js/index.js:1
 msgid "Email"
 msgstr ""
@@ -250,18 +291,13 @@ msgstr ""
 #: classes/Integrations/VuloMail/Templates.php:249
 #: assets/js/block/quote-cart/index.js:1
 #: assets/js/block/quote-cart/view.js:1
+#: assets/js/index.js:1
 msgid "Quantity"
 msgstr ""
 
 #: classes/Integrations/VuloForm/Templates.php:112
 #: assets/js/index.js:1
 msgid "User"
-msgstr ""
-
-#. translators: %s: error message.
-#: classes/Integrations/VuloMail/Integration.php:35
-#, php-format
-msgid "CatalogX could not automatically install the VuloMail plugin needed for email templates: %s. Please install and activate \"VuloMail\" manually from the Plugins screen."
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:71
@@ -509,21 +545,9 @@ msgid "Could not load the dashboard."
 msgstr ""
 
 #. translators: 1: product name, 2: number of other products.
-#: classes/RestAPI/Controllers/Dashboard.php:583
+#: classes/RestAPI/Controllers/Dashboard.php:573
 #, php-format
 msgid "%1$s + %2$d more"
-msgstr ""
-
-#: classes/RestAPI/Controllers/Logs.php:141
-msgid "Logs cleared successfully."
-msgstr ""
-
-#: classes/RestAPI/Controllers/Logs.php:164
-msgid "Log file not found."
-msgstr ""
-
-#: classes/RestAPI/Controllers/Logs.php:178
-msgid "Invalid log file."
 msgstr ""
 
 #: classes/RestAPI/Controllers/Settings.php:121
@@ -531,11 +555,15 @@ msgstr ""
 msgid "Settings Saved"
 msgstr ""
 
-#: classes/Utill.php:397
+#: classes/SetupWizard.php:37
+msgid "CatalogX Setup"
+msgstr ""
+
+#: classes/Utill.php:253
 msgid "Invalid nonce."
 msgstr ""
 
-#: classes/Utill.php:490
+#: classes/Utill.php:346
 msgid "Unexpected server error."
 msgstr ""
 
@@ -571,11 +599,19 @@ msgstr ""
 msgid "Quarterly"
 msgstr ""
 
-#: modules/Enquiry/Rest.php:255
+#: modules/Enquiry/Rest.php:126
+msgid "Enquiries are not available for your account."
+msgstr ""
+
+#: modules/Enquiry/Rest.php:131
+msgid "Enquiries are not available for one or more of these products."
+msgstr ""
+
+#: modules/Enquiry/Rest.php:274
 msgid "MULTIPLE PRODUCTS"
 msgstr ""
 
-#: modules/Enquiry/Rest.php:292
+#: modules/Enquiry/Rest.php:311
 msgid "Enquiry sent successfully"
 msgstr ""
 
@@ -653,15 +689,15 @@ msgstr[1] ""
 msgid "My Quote"
 msgstr ""
 
-#: modules/Quote/QuoteAdd.php:92
+#: modules/Quote/QuoteAdd.php:94
 msgid "Error occurred while adding product to Request a Quote list."
 msgstr ""
 
-#: modules/Quote/QuoteAdd.php:101
+#: modules/Quote/QuoteAdd.php:103
 msgid "Product added to quote list."
 msgstr ""
 
-#: modules/Quote/QuoteAdd.php:106
+#: modules/Quote/QuoteAdd.php:108
 msgid "Product already in your quote list."
 msgstr ""
 
@@ -689,11 +725,19 @@ msgstr ""
 msgid "Missing form data."
 msgstr ""
 
-#: modules/Quote/Quotes.php:104
+#: modules/Quote/Quotes.php:98
+msgid "Quotes are not available for your account."
+msgstr ""
+
+#: modules/Quote/Quotes.php:108
+msgid "Quotes are not available for one or more of these products."
+msgstr ""
+
+#: modules/Quote/Quotes.php:121
 msgid "Failed to create order."
 msgstr ""
 
-#: modules/Quote/Quotes.php:157
+#: modules/Quote/Quotes.php:172
 msgid "Unknown product"
 msgstr ""
 
@@ -704,6 +748,14 @@ msgstr ""
 #: assets/js/block/enquiry-button/index.js:1
 #: assets/js/block/quote-button/index.js:1
 msgid "Failed to load."
+msgstr ""
+
+#: assets/js/block/enquiry-form/index.js:1
+msgid "Your enquiry could not be sent. Please try again."
+msgstr ""
+
+#: assets/js/block/enquiry-form/index.js:1
+msgid "Please wait…"
 msgstr ""
 
 #: assets/js/block/enquiry-form/index.js:1
@@ -1070,6 +1122,10 @@ msgid "license"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Sample Product"
 msgstr ""
 
@@ -1086,11 +1142,19 @@ msgid "The email could not be loaded."
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Email preview"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Enable VuloMail"
 msgstr ""
 
 #: assets/js/index.js:1
 msgid "This email is built with VuloMail. Activate the plugin to show it and edit it here."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Install VuloMail for free"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -1114,19 +1178,27 @@ msgid "Preview the enquiry email and edit it in VuloMail."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Customize the email template used for quote notifications."
+msgid "Quote email customizer"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Quote email"
+msgid "Build and customize the quote email with VuloMail."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "The email sent for each new quote request."
+msgid "Preview the quote email and edit it in VuloMail."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Quote email templates are coming soon."
+msgid "Your Store"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Wholesale email customizer"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Build and customize the wholesale registration email with VuloMail."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -1134,19 +1206,39 @@ msgid "Wholesale"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Customize the email template used for wholesale notifications."
+msgid "Preview the wholesale registration email and edit it in VuloMail."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Wholesale email"
+msgid "Name and email are collected by default on every \"Send an enquiry\" form."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "The emails sent when a wholesale buyer registers or is approved."
+msgid "Budget"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Wholesale email templates are coming soon."
+msgid "Spec sheet upload"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Turn browsers into buyers"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "A quick name and email gets the enquiry in. Install VuloForm for free to ask shoppers what they actually need -- quantity, budget, a spec sheet upload -- and customize or edit this form yourself, no code needed."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Activate VuloForm"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Install VuloForm for free"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "See what it adds"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -1155,6 +1247,34 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Preview the enquiry form and edit it in VuloForm."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Wholesale registration form"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Name and email are collected by default."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "No account or login is required to apply -- a visitor submits their name and email, and an account is created for them if they don’t already have one."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Business/tax details"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Expected order volume"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Qualify wholesale buyers upfront"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Name and email are enough to apply. Install VuloForm for free to ask for business/tax details or expected order volume, and to edit this form yourself -- no code needed."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -1692,15 +1812,23 @@ msgid "Logs, diagnostics - for troubleshooting, not day-to-day configuration."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Additional CSS"
+msgid "What to record"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Add custom CSS to customize the appearance of the enquiry form."
+msgid "Basic records usual messages and errors. Advanced also records every catalog sync and import step in detail."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Enter your custom CSS here to customize the enquiry form."
+msgid "Advanced recording is on, so the log grows quickly. Switch back to Basic when you are done troubleshooting."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Advanced"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Basic"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -2633,6 +2761,10 @@ msgstr ""
 msgid "Feature"
 msgstr ""
 
+#: assets/js/index.js:1
+msgid "Free"
+msgstr ""
+
 #. translators: %d: number of features only in Pro.
 #: assets/js/index.js:1
 #, js-format
@@ -3196,20 +3328,6 @@ msgid "Plugin already installed. Redirecting to activate..."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Error!"
-msgstr ""
-
-#. translators: %s: Plugin slug or plugin name.
-#: assets/js/index.js:1
-#, js-format
-msgid "Could not install \"%s\"."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Installing…"
-msgstr ""
-
-#: assets/js/index.js:1
 msgid "Good morning"
 msgstr ""
 
@@ -3348,19 +3466,31 @@ msgid "Upgrade Now"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Before you deactivate CatalogX…"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Sending a final diagnostic report helps us understand why plugins get deactivated. Nothing is sent unless you choose to, and no customer or order data is ever included."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Deactivate Without Sending"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Sending…"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Send report & Deactivate"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Enable VuloForm"
 msgstr ""
 
 #: assets/js/index.js:1
 msgid "This form is built with VuloForm. Activate the plugin to show it and edit it here."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Activate VuloForm"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Install VuloForm"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -3378,29 +3508,9 @@ msgstr ""
 msgid "Unable to add quote item."
 msgstr ""
 
-#: assets/js/block/enquiry-button/block.json
-msgctxt "block title"
-msgid "Enquiry Button"
-msgstr ""
-
-#: assets/js/block/enquiry-button/block.json
-msgctxt "block description"
-msgid "A block that displays enquiry button."
-msgstr ""
-
 #: assets/js/block/enquiry-form/block.json
 msgctxt "block title"
 msgid "Enquiry Form"
-msgstr ""
-
-#: assets/js/block/excluded-products/block.json
-msgctxt "block title"
-msgid "Excluded Products"
-msgstr ""
-
-#: assets/js/block/excluded-products/block.json
-msgctxt "block description"
-msgid "A block that displays products excluded from the catalog using React."
 msgstr ""
 
 #: assets/js/block/quote-button/block.json
@@ -3411,16 +3521,6 @@ msgstr ""
 #: assets/js/block/quote-button/block.json
 msgctxt "block description"
 msgid "A custom quote button for single product pages."
-msgstr ""
-
-#: assets/js/block/quote-cart/block.json
-msgctxt "block title"
-msgid "Quote Cart"
-msgstr ""
-
-#: assets/js/block/quote-cart/block.json
-msgctxt "block description"
-msgid "A block that displays quote cart using React."
 msgstr ""
 
 #: assets/js/block/setup-wizard/block.json

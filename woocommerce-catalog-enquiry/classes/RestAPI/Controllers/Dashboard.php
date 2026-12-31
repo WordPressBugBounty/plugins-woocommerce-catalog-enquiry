@@ -64,7 +64,7 @@ class Dashboard extends \WP_REST_Controller {
 					'permission_callback' => array( $this, 'catalogx_permissions_check' ),
 					'args'                => array(
 						'days' => array(
-							'description' => __( 'Length of the reporting period, in days.', 'catalogx' ),
+							'description' => __( 'Length of the reporting period, in days.', 'woocommerce-catalog-enquiry' ),
 							'type'        => 'integer',
 							'enum'        => self::PERIOD_CHOICES,
 							'default'     => self::PERIOD_DAYS,
@@ -112,7 +112,7 @@ class Dashboard extends \WP_REST_Controller {
 				'period_days'    => $period_days,
 				'period_choices' => self::PERIOD_CHOICES,
 				'currency'       => get_woocommerce_currency(),
-				'is_pro'         => Utill::is_khali_dabba(),
+				'is_data_populated' => Utill::catalogx_is_data_populated(),
 				'features'       => $this->get_feature_state(),
 				'enquiries'      => $this->get_enquiry_counts( $enquiries, $period ),
 				'quotes'         => $this->get_quote_counts( $quotes, $period, $quote_on ),
@@ -132,11 +132,11 @@ class Dashboard extends \WP_REST_Controller {
 			 */
 			return rest_ensure_response( apply_filters( 'catalogx_dashboard_data', $dashboard_data, $request ) );
 		} catch ( \Exception $exception ) {
-			Utill::log( $exception->getMessage(), 'ERROR' );
+			CatalogX()->logger->log( $exception->getMessage(), 'ERROR' );
 
 			return new \WP_Error(
 				'catalogx_dashboard_failed',
-				esc_html__( 'Could not load the dashboard.', 'catalogx' ),
+				esc_html__( 'Could not load the dashboard.', 'woocommerce-catalog-enquiry' ),
 				array( 'status' => 500 )
 			);
 		}
@@ -192,10 +192,11 @@ class Dashboard extends \WP_REST_Controller {
 
 		$enquiry_table = $wpdb->prefix . Utill::TABLES['enquiry'];
 
-		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery -- table name comes from Utill::TABLES; values are prepared.
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- plugin's own table.
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT id, user_id, product_info, date FROM `{$enquiry_table}` WHERE date >= %s ORDER BY date DESC LIMIT %d",
+				'SELECT id, user_id, product_info, date FROM %i WHERE date >= %s ORDER BY date DESC LIMIT %d',
+				$enquiry_table,
 				$since,
 				self::PERIOD_ROWS_LIMIT
 			),
@@ -263,8 +264,9 @@ class Dashboard extends \WP_REST_Controller {
 	}
 
 	/**
-	 * Enquiry figures: all-time total, new in this period and the one before it, and (with Pro, whose inbox is where
-	 * replies are written) how many still have no reply.
+	 * Enquiry figures: all-time total, new in this period and the one before it, and (via a filter Pro's own
+	 * code hooks into, since the reply inbox that makes "unanswered" meaningful is itself a Pro feature) how
+	 * many still have no reply.
 	 *
 	 * @param array[] $enquiries Enquiries of both periods (get_period_enquiries()).
 	 * @param array   $period    Period bounds (get_period_bounds()).
@@ -274,30 +276,17 @@ class Dashboard extends \WP_REST_Controller {
 		global $wpdb;
 
 		$enquiry_table = $wpdb->prefix . Utill::TABLES['enquiry'];
-		$message_table = $wpdb->prefix . Utill::TABLES['message'];
 
-		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery -- table names come from Utill::TABLES; nothing user-supplied.
-		$total = (int) $wpdb->get_var( "SELECT COUNT(*) FROM `{$enquiry_table}`" );
-
-		$unanswered = null;
-
-		if ( Utill::is_khali_dabba() ) {
-			// An enquiry is answered once someone other than the person who sent it has written in its thread.
-			$unanswered = (int) $wpdb->get_var(
-				"SELECT COUNT(*) FROM `{$enquiry_table}` AS enquiry
-				WHERE NOT EXISTS (
-					SELECT 1 FROM `{$message_table}` AS message
-					WHERE message.enquiry_id = enquiry.id AND message.from_user_id <> enquiry.user_id
-				)"
-			);
-		}
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- plugin's own table.
+		$total = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', $enquiry_table ) );
 		// phpcs:enable
 
-		return array(
+		$counts = array(
 			'total'      => $total,
 			'new'        => $this->split_by_period( wp_list_pluck( $enquiries, 'time' ), $period ),
-			'unanswered' => $unanswered,
 		);
+
+		return apply_filters( 'catalogx_dashboard_enquiry_counts', $counts, $enquiry_table );
 	}
 
 	/**
@@ -489,10 +478,11 @@ class Dashboard extends \WP_REST_Controller {
 		$recent        = array();
 		$enquiry_table = $wpdb->prefix . Utill::TABLES['enquiry'];
 
-		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery -- table name comes from Utill::TABLES; values are prepared.
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- plugin's own table.
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT user_name, user_email, product_info, date FROM `{$enquiry_table}` ORDER BY date DESC LIMIT %d",
+				'SELECT user_name, user_email, product_info, date FROM %i ORDER BY date DESC LIMIT %d',
+				$enquiry_table,
 				self::LIST_SIZE
 			),
 			ARRAY_A
@@ -580,7 +570,7 @@ class Dashboard extends \WP_REST_Controller {
 		return count( $product_ids ) > 1
 			? sprintf(
 				/* translators: 1: product name, 2: number of other products. */
-				__( '%1$s + %2$d more', 'catalogx' ),
+				__( '%1$s + %2$d more', 'woocommerce-catalog-enquiry' ),
 				$name,
 				count( $product_ids ) - 1
 			)
@@ -590,17 +580,17 @@ class Dashboard extends \WP_REST_Controller {
 	/**
 	 * The products of an enquiry, as stored by the Enquiry module: a serialized `product id => quantity` array.
 	 *
-	 * @param string $product_info The stored value.
+	 * @param string $serialized_product_info The stored value.
 	 * @return array Product id => quantity; empty when the value can't be read.
 	 */
-	private static function parse_product_info( $product_info ) {
-		if ( ! is_string( $product_info ) || ! is_serialized( $product_info ) ) {
+	private static function parse_product_info( $serialized_product_info ) {
+		if ( ! is_string( $serialized_product_info ) || ! is_serialized( $serialized_product_info ) ) {
 			return array();
 		}
 
 		// Plain data only: no objects are rebuilt from the stored value.
 		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize -- the Enquiry module stores it with serialize().
-		$products = unserialize( $product_info, array( 'allowed_classes' => false ) );
+		$products = unserialize( $serialized_product_info, array( 'allowed_classes' => false ) );
 
 		if ( ! is_array( $products ) ) {
 			return array();

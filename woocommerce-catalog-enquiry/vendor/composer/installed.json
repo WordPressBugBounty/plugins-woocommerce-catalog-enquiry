@@ -1,13 +1,42 @@
 {
     "packages": [
         {
-            "name": "multivendorx/integrations",
+            "name": "vulolabs/engagement",
+            "version": "1.0.0",
+            "version_normalized": "1.0.0.0",
+            "dist": {
+                "type": "path",
+                "url": "/home/runner/work/vulolabs/vulolabs/packages/php/engagement",
+                "reference": "4ac1db6cdad68c876d351c44fb75ba708fdd7361"
+            },
+            "require": {
+                "php": ">=7.4"
+            },
+            "type": "library",
+            "installation-source": "dist",
+            "autoload": {
+                "psr-4": {
+                    "VuloLabs\\Engagement\\": "src/"
+                }
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "description": "Shared MultivendorX Engagement Framework: notices, campaigns, events, telemetry consent.",
+            "transport-options": {
+                "symlink": false,
+                "relative": false
+            },
+            "install-path": "../vulolabs/engagement"
+        },
+        {
+            "name": "vulolabs/integrations",
             "version": "dev-main",
             "version_normalized": "dev-main",
             "dist": {
                 "type": "path",
-                "url": "/home/runner/work/multivendorx/multivendorx/packages/php/integrations",
-                "reference": "cc4f8ee216f17af23b06c0d57c04d33690932f61"
+                "url": "/home/runner/work/vulolabs/vulolabs/packages/php/integrations",
+                "reference": "cbedc5785fb46ad1384646827b683b6506dc4114"
             },
             "require": {
                 "php": ">=8.0"
@@ -24,8 +53,8 @@
             ],
             "authors": [
                 {
-                    "name": "MultiVendorX",
-                    "email": "contact@multivendorx.com"
+                    "name": "VuloLabs",
+                    "email": "contact@vulolabs.com"
                 }
             ],
             "description": "Shared VuloForm/VuloMail integration base classes for the MultiVendorX family of plugins.",
@@ -33,7 +62,36 @@
                 "symlink": false,
                 "relative": false
             },
-            "install-path": "../multivendorx/integrations"
+            "install-path": "../vulolabs/integrations"
+        },
+        {
+            "name": "vulolabs/logging",
+            "version": "dev-main",
+            "version_normalized": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "/home/runner/work/vulolabs/vulolabs/packages/php/logging",
+                "reference": "92e6c24b9473cfff723564b13cfc0492529a906c"
+            },
+            "require": {
+                "php": ">=8.0"
+            },
+            "type": "library",
+            "installation-source": "dist",
+            "autoload": {
+                "psr-4": {
+                    "VuloLabs\\Logging\\": "src/"
+                }
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "description": "Shared file-based debug logger and REST log viewer for vulolabs plugins.",
+            "transport-options": {
+                "symlink": false,
+                "relative": false
+            },
+            "install-path": "../vulolabs/logging"
         }
     ],
     "dev": false,

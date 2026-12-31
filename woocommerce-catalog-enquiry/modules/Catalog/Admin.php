@@ -22,7 +22,7 @@ class Admin {
      */
     public function __construct() {
         // Check the exclusion.
-        if ( ! Util::is_available() ) {
+        if ( ! Util::is_user_eligible_for_catalog() ) {
 			return;
         }
 
@@ -41,7 +41,7 @@ class Admin {
     public function add_catalog_tab_in_product( $tabs ) {
         // Add the new tab.
         $tabs['catalog'] = array(
-            'label'    => __( 'Catalog', 'catalogx' ),
+            'label'    => __( 'Catalog', 'woocommerce-catalog-enquiry' ),
             'target'   => 'catalog_per_product_desc',
             'class'    => array( 'show_if_simple', 'show_if_variable', 'show_if_grouped', 'show_if_external' ),
             'priority' => 50,
@@ -68,8 +68,8 @@ class Admin {
                 woocommerce_wp_text_input(
                     array(
 						'id'          => 'catalog_per_product_desc',
-						'label'       => __( 'Additional Product Details', 'catalogx' ),
-						'description' => __( 'Enter extra information about the product to display on the single product page. Useful for highlighting unique features, usage tips, or care instructions.', 'catalogx' ),
+						'label'       => __( 'Additional Product Details', 'woocommerce-catalog-enquiry' ),
+						'description' => __( 'Enter extra information about the product to display on the single product page. Useful for highlighting unique features, usage tips, or care instructions.', 'woocommerce-catalog-enquiry' ),
 						'desc_tip'    => true,
 						'type'        => 'text',
 						'value'       => $catalog_product_desc,
@@ -88,7 +88,8 @@ class Admin {
      * @return void
      */
     public function save_catalog_product_meta( $post_id ) {
-        $catalog_product_desc = ( filter_input( INPUT_POST, 'catalog_per_product_desc' ) );
+        // Decoded so wp_kses_post() keeps the allowed HTML.
+        $catalog_product_desc = wp_kses_post( html_entity_decode( (string) filter_input( INPUT_POST, 'catalog_per_product_desc', FILTER_SANITIZE_FULL_SPECIAL_CHARS ), ENT_QUOTES, 'UTF-8' ) );
         update_post_meta( $post_id, 'catalog_per_product_desc', $catalog_product_desc );
     }
 }

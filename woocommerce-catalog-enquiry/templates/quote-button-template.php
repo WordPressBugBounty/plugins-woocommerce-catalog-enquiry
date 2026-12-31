@@ -9,12 +9,7 @@
  * @version   6.0.0
  */
 
-$data_variations = ( isset( $variations ) && ! empty( $variations ) ) ? ' data-variation="' . $variations . '" ' : '';
-
-if ( ! function_exists( 'icl_t' ) ) {
-	$args['label']        = __( $args['label'], 'catalogx' );
-	$args['label_browse'] = __( $args['label_browse'], 'catalogx' );
-}
+defined( 'ABSPATH' ) || exit;
 ?>
 <div class="catalogx-add-to-quote add-to-quote-<?php echo esc_attr( $args['product_id'] ); ?>">
 

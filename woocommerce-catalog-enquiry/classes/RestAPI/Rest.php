@@ -10,10 +10,10 @@ namespace CatalogX\RestAPI;
 use CatalogX\Enquiry\Module as EnquiryModule;
 use CatalogX\Quote\Module as QuoteModule;
 use CatalogX\RestAPI\Controllers\Dashboard;
-use CatalogX\RestAPI\Controllers\Logs;
 use CatalogX\RestAPI\Controllers\Settings;
 use CatalogX\RestAPI\Controllers\Tour;
 use CatalogX\Utill;
+use VuloLabs\Logging\LogsController;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -135,7 +135,7 @@ class Rest {
             );
 
             if ( 'tax_query' === $config[ $type ]['query'] ) {
-                $query['tax_query'] = array(
+                $query['tax_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- only on the WooCommerce products REST list, which needs shop-manager access.
                     array(
                         'taxonomy' => $config[ $type ]['taxonomy'],
                         'field'    => 'term_id',
@@ -173,7 +173,7 @@ class Rest {
         $this->controllers = array(
             'settings'  => new Settings(),
             'tour'      => new Tour(),
-            'logs'      => new Logs(),
+            'logs'      => new LogsController( CatalogX()->logger, CatalogX()->rest_namespace ),
             'dashboard' => new Dashboard(),
         );
     }
@@ -212,21 +212,27 @@ class Rest {
         $product_id  = $request->get_param( 'product_id' );
         $button_type = $request->get_param( 'button_type' );
 
-        // Start output buffering.
         ob_start();
 
-        if ( 'enquiry' === $button_type ) {
-            EnquiryModule::init()->frontend->render_product_enquiry_button( intval( $product_id ) );
+        try {
+            if ( 'enquiry' === $button_type ) {
+                EnquiryModule::init()->frontend->render_product_enquiry_button( intval( $product_id ) );
+            }
+
+            if ( 'quote' === $button_type ) {
+                QuoteModule::init()->frontend->add_button_for_quote( intval( $product_id ) );
+            }
+
+            do_action( 'catalogx_get_buttons', $button_type, $product_id );
+
+            return rest_ensure_response( array( 'html' => ob_get_clean() ) );
+        } catch ( \Exception $e ) {
+            if ( ob_get_level() > 0 ) {
+                ob_end_clean();
+            }
+
+            throw $e;
         }
-
-        if ( 'quote' === $button_type ) {
-            QuoteModule::init()->frontend->add_button_for_quote( intval( $product_id ) );
-        }
-
-        do_action( 'catalogx_get_buttons', $button_type, $product_id );
-
-        // Return the output.
-        return rest_ensure_response( array( 'html' => ob_get_clean() ) );
     }
 
     /**

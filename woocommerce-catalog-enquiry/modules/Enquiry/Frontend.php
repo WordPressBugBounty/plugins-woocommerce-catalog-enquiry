@@ -40,7 +40,7 @@ class Frontend {
         add_shortcode( 'catalogx_enquiry_button', array( $this, 'render_enquiry_button_shortcode' ) );
 
         // Check the exclusion.
-        if ( ! Util::is_available() ) {
+        if ( ! Util::is_user_eligible_for_enquiry() ) {
             return;
         }
         $this->enquiry_user_permission = CatalogX()->setting->get_setting( 'enquiry_user_permission', '' );
@@ -62,7 +62,7 @@ class Frontend {
      */
     public function catalogx_add_enquiry_button() {
         global $product;
-        if ( ! Util::is_available_for_product( $product->get_id() ) ) {
+        if ( ! Util::is_product_eligible_for_enquiry( $product->get_id() ) ) {
             return;
         }
         if ( empty( trim( CatalogX()->render_enquiry_btn_via ) ) ) {
@@ -88,11 +88,11 @@ class Frontend {
             return;
         }
 
-        if ( ! Util::is_available() ) {
+        if ( ! Util::is_user_eligible_for_enquiry() ) {
             return;
         }
 
-        if ( ! Util::is_available_for_product( $product_obj->get_id() ) ) {
+        if ( ! Util::is_product_eligible_for_enquiry( $product_obj->get_id() ) ) {
             return;
         }
 
@@ -118,7 +118,7 @@ class Frontend {
         $button_text = Utill::get_translated_string(
             'catalogx',
             'send_an_enquiry',
-            __( 'Send an enquiry', 'catalogx' )
+            __( 'Send an enquiry', 'woocommerce-catalog-enquiry' )
         );
         ?>
         <div id="catalogx-enquiry">
@@ -171,12 +171,6 @@ class Frontend {
             FrontendScripts::localize_scripts( 'catalogx-enquiry-frontend-script' );
             FrontendScripts::enqueue_script( 'catalogx-enquiry-form-script' );
             FrontendScripts::localize_scripts( 'catalogx-enquiry-form-script' );
-
-            // additional css.
-            $custom_css = CatalogX()->setting->get_setting( 'custom_css_product_page' );
-            if ( ! empty( $custom_css ) ) {
-                wp_add_inline_style( 'catalogx-enquiry-form-style', $custom_css );
-            }
         }
     }
 
@@ -287,7 +281,7 @@ class Frontend {
     public function render_enquiry_button_shortcode( $shortcode_attributes ) {
         global $product;
 
-        if ( ! Util::is_available() ) {
+        if ( ! Util::is_user_eligible_for_enquiry() ) {
             return '';
         }
 
@@ -318,11 +312,11 @@ class Frontend {
     public function render_button_in_shop_page() {
         global $product;
 
-        if ( ! Util::is_available() ) {
+        if ( ! Util::is_user_eligible_for_enquiry() ) {
             return;
         }
 
-        if ( ! Util::is_available_for_product( $product->get_id() ) ) {
+        if ( ! Util::is_product_eligible_for_enquiry( $product->get_id() ) ) {
             return;
         }
 
@@ -338,7 +332,7 @@ class Frontend {
             return;
         }
 
-        $button_text = Utill::get_translated_string( 'catalogx', 'send_an_enquiry', __( 'Send an enquiry', 'catalogx' ) );
+        $button_text = Utill::get_translated_string( 'catalogx', 'send_an_enquiry', __( 'Send an enquiry', 'woocommerce-catalog-enquiry' ) );
         if ( is_shop() ) {
             $product_link = get_permalink( $product->get_id() );
             echo '<div class="catalogx-enquiry">';

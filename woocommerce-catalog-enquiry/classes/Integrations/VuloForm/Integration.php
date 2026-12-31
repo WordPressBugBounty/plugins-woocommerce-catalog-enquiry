@@ -7,17 +7,14 @@
 
 namespace CatalogX\Integrations\VuloForm;
 
-use CatalogX\Integrations\PluginInstaller;
-use CatalogX\Utill;
 use VuloLabs\Integrations\VuloFormIntegration;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Wires VuloForm in as the enquiry form builder. Installs VuloForm via the shared
- * `PluginInstaller`; legacy-field migration lives in the sibling `Migration` class
- * (triggered from `Installer::do_migration()`). This class only handles the install-state
- * localize data and turning a VuloForm submission into an enquiry.
+ * Wires VuloForm in as the enquiry form builder, when VuloForm happens to be active. CatalogX
+ * never installs/activates VuloForm itself -- the plain name/email fields work without it, and
+ * the admin opts in via the "Install VuloForm" prompt on the Enquiry form settings tab.
  */
 class Integration extends VuloFormIntegration {
 
@@ -25,17 +22,6 @@ class Integration extends VuloFormIntegration {
      * Integration constructor.
      */
     public function __construct() {
-        new PluginInstaller(
-            'vuloform',
-            '\VuloForm\VuloForm',
-            static function ( $error_message ) {
-                return sprintf(
-                    /* translators: %s: error message. */
-                    __( 'CatalogX could not automatically install the VuloForm plugin needed for its forms: %s. Please install and activate "VuloForm" manually from the Plugins screen.', 'catalogx' ),
-                    $error_message
-                );
-            }
-        );
         new Templates();
 
         add_action( 'vuloform_submission_created', array( $this, 'maybe_create_enquiry' ), 10, 3 );
@@ -43,7 +29,7 @@ class Integration extends VuloFormIntegration {
 
     /**
      * The install-state/form-id data the Enquiry form settings tab's `FormPreview` needs,
-     * localized into `appLocalizer` rather than fetched over REST.
+     * localized into `catalogxAppLocalizer` rather than fetched over REST.
      *
      * @return array {installed, plugin_url, can_activate, form_id}
      */
@@ -85,7 +71,16 @@ class Integration extends VuloFormIntegration {
         $response = rest_do_request( $request );
 
         if ( $response->is_error() ) {
-            Utill::log( $response->as_error() );
+            CatalogX()->logger->log( $response->as_error() );
         }
+
+        CatalogX()->logger->log_advanced(
+            'Enquiry submission ' . ( $response->is_error() ? 'failed' : 'created' ),
+            array(
+                'form_id'    => $form['id'],
+                'product_id' => $product_id,
+                'success'    => ! $response->is_error(),
+            )
+        );
     }
 }

@@ -4,12 +4,14 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit2382032717c68154c3df0f686ef88694
+class ComposerStaticInit5698322f51609a5191a97634f7e3f8f7
 {
     public static $prefixLengthsPsr4 = array (
         'V' =>
         array (
+            'VuloLabs\\Logging\\' => 17,
             'VuloLabs\\Integrations\\' => 22,
+            'VuloLabs\\Engagement\\' => 20,
         ),
         'C' =>
         array (
@@ -18,9 +20,17 @@ class ComposerStaticInit2382032717c68154c3df0f686ef88694
     );
 
     public static $prefixDirsPsr4 = array (
+        'VuloLabs\\Logging\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/vulolabs/logging/src',
+        ),
         'VuloLabs\\Integrations\\' =>
         array (
-            0 => __DIR__ . '/..' . '/multivendorx/integrations/src',
+            0 => __DIR__ . '/..' . '/vulolabs/integrations/src',
+        ),
+        'VuloLabs\\Engagement\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/vulolabs/engagement/src',
         ),
         'CatalogX\\' =>
         array (
@@ -40,6 +50,9 @@ class ComposerStaticInit2382032717c68154c3df0f686ef88694
         'CatalogX\\Communications' => __DIR__ . '/../..' . '/classes/Communications.php',
         'CatalogX\\Core\\QuoteCart' => __DIR__ . '/../..' . '/classes/Core/QuoteCart.php',
         'CatalogX\\Core\\Session' => __DIR__ . '/../..' . '/classes/Core/Session.php',
+        'CatalogX\\Deprecated\\DeprecatedActionHooks' => __DIR__ . '/../..' . '/classes/Deprecated/DeprecatedActionHooks.php',
+        'CatalogX\\Discovery\\Communications' => __DIR__ . '/../..' . '/classes/Discovery/Communications.php',
+        'CatalogX\\EngagementProvider' => __DIR__ . '/../..' . '/classes/EngagementProvider.php',
         'CatalogX\\Enquiry\\Ajax' => __DIR__ . '/../..' . '/modules/Enquiry/Ajax.php',
         'CatalogX\\Enquiry\\Cron' => __DIR__ . '/../..' . '/modules/Enquiry/Cron.php',
         'CatalogX\\Enquiry\\Frontend' => __DIR__ . '/../..' . '/modules/Enquiry/Frontend.php',
@@ -49,7 +62,6 @@ class ComposerStaticInit2382032717c68154c3df0f686ef88694
         'CatalogX\\Frontend' => __DIR__ . '/../..' . '/classes/Frontend.php',
         'CatalogX\\FrontendScripts' => __DIR__ . '/../..' . '/classes/FrontendScripts.php',
         'CatalogX\\Installer' => __DIR__ . '/../..' . '/classes/Installer.php',
-        'CatalogX\\Integrations\\PluginInstaller' => __DIR__ . '/../..' . '/classes/Integrations/PluginInstaller.php',
         'CatalogX\\Integrations\\VuloForm\\Integration' => __DIR__ . '/../..' . '/classes/Integrations/VuloForm/Integration.php',
         'CatalogX\\Integrations\\VuloForm\\Migration' => __DIR__ . '/../..' . '/classes/Integrations/VuloForm/Migration.php',
         'CatalogX\\Integrations\\VuloForm\\Templates' => __DIR__ . '/../..' . '/classes/Integrations/VuloForm/Templates.php',
@@ -65,7 +77,6 @@ class ComposerStaticInit2382032717c68154c3df0f686ef88694
         'CatalogX\\Quote\\Rest' => __DIR__ . '/../..' . '/modules/Quote/Rest.php',
         'CatalogX\\Quote\\Util' => __DIR__ . '/../..' . '/modules/Quote/Util.php',
         'CatalogX\\RestAPI\\Controllers\\Dashboard' => __DIR__ . '/../..' . '/classes/RestAPI/Controllers/Dashboard.php',
-        'CatalogX\\RestAPI\\Controllers\\Logs' => __DIR__ . '/../..' . '/classes/RestAPI/Controllers/Logs.php',
         'CatalogX\\RestAPI\\Controllers\\Settings' => __DIR__ . '/../..' . '/classes/RestAPI/Controllers/Settings.php',
         'CatalogX\\RestAPI\\Controllers\\Tour' => __DIR__ . '/../..' . '/classes/RestAPI/Controllers/Tour.php',
         'CatalogX\\RestAPI\\Rest' => __DIR__ . '/../..' . '/classes/RestAPI/Rest.php',
@@ -74,18 +85,26 @@ class ComposerStaticInit2382032717c68154c3df0f686ef88694
         'CatalogX\\Shortcode' => __DIR__ . '/../..' . '/classes/Shortcode.php',
         'CatalogX\\Utill' => __DIR__ . '/../..' . '/classes/Utill.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
-        'VuloLabs\\Integrations\\PluginInstaller' => __DIR__ . '/..' . '/multivendorx/integrations/src/PluginInstaller.php',
-        'VuloLabs\\Integrations\\VuloFormIntegration' => __DIR__ . '/..' . '/multivendorx/integrations/src/VuloFormIntegration.php',
-        'VuloLabs\\Integrations\\VuloFormMigration' => __DIR__ . '/..' . '/multivendorx/integrations/src/VuloFormMigration.php',
-        'VuloLabs\\Integrations\\VuloMailIntegration' => __DIR__ . '/..' . '/multivendorx/integrations/src/VuloMailIntegration.php',
+        'VuloLabs\\Engagement\\Engagement' => __DIR__ . '/..' . '/vulolabs/engagement/src/Engagement.php',
+        'VuloLabs\\Engagement\\Notices' => __DIR__ . '/..' . '/vulolabs/engagement/src/Notices.php',
+        'VuloLabs\\Engagement\\Rest' => __DIR__ . '/..' . '/vulolabs/engagement/src/Rest.php',
+        'VuloLabs\\Engagement\\Storage' => __DIR__ . '/..' . '/vulolabs/engagement/src/Storage.php',
+        'VuloLabs\\Engagement\\Telemetry' => __DIR__ . '/..' . '/vulolabs/engagement/src/Telemetry.php',
+        'VuloLabs\\Engagement\\VuloCloudTracker' => __DIR__ . '/..' . '/vulolabs/engagement/src/VuloCloudTracker.php',
+        'VuloLabs\\Integrations\\VuloFormIntegration' => __DIR__ . '/..' . '/vulolabs/integrations/src/VuloFormIntegration.php',
+        'VuloLabs\\Integrations\\VuloFormMigration' => __DIR__ . '/..' . '/vulolabs/integrations/src/VuloFormMigration.php',
+        'VuloLabs\\Integrations\\VuloMailIntegration' => __DIR__ . '/..' . '/vulolabs/integrations/src/VuloMailIntegration.php',
+        'VuloLabs\\Logging\\LogCleanup' => __DIR__ . '/..' . '/vulolabs/logging/src/LogCleanup.php',
+        'VuloLabs\\Logging\\Logger' => __DIR__ . '/..' . '/vulolabs/logging/src/Logger.php',
+        'VuloLabs\\Logging\\LogsController' => __DIR__ . '/..' . '/vulolabs/logging/src/LogsController.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit2382032717c68154c3df0f686ef88694::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit2382032717c68154c3df0f686ef88694::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit2382032717c68154c3df0f686ef88694::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit5698322f51609a5191a97634f7e3f8f7::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit5698322f51609a5191a97634f7e3f8f7::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit5698322f51609a5191a97634f7e3f8f7::$classMap;
 
         }, null, ClassLoader::class);
     }

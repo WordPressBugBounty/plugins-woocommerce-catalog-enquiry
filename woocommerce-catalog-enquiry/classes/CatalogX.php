@@ -62,6 +62,8 @@ final class CatalogX {
         $this->services['render_quote_btn_via']   = '';
         $this->services['is_dev']                 = defined( 'WP_ENV' ) && WP_ENV === 'development';
         $this->services['date_format']            = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
+        $this->services['logger']                 = new \VuloLabs\Logging\Logger( 'catalogx' );
+        $this->services['log_cleanup']             = new \VuloLabs\Logging\LogCleanup( $this->services['logger'] );
 
         register_activation_hook( $file, array( $this, 'activate' ) );
         register_deactivation_hook( $file, array( $this, 'deactivate' ) );
@@ -70,7 +72,6 @@ final class CatalogX {
         add_action( 'woocommerce_loaded', array( $this, 'load_plugin' ) );
         add_action( 'plugins_loaded', array( $this, 'handle_plugin_migration' ) );
 
-        add_action( 'init', array( $this, 'load_plugin_textdomain' ) );
     }
 
     /**
@@ -96,6 +97,8 @@ final class CatalogX {
         if ( get_option( Utill::CATALOGX_OTHER_SETTINGS['run_installer'] ) ) {
             new Installer();
             delete_option( Utill::CATALOGX_OTHER_SETTINGS['run_installer'] );
+            // Flush once, after rewrite rules are registered on init, instead of on every request.
+            add_action( 'wp_loaded', 'flush_rewrite_rules' );
         }
 
         add_action( 'init', array( $this, 'catalogx_register_strings_and_setup_wizard' ) );
@@ -108,7 +111,7 @@ final class CatalogX {
         new SetupWizard();
         if ( get_option( Utill::CATALOGX_OTHER_SETTINGS['plugin_activated'] ) ) {
             delete_option( Utill::CATALOGX_OTHER_SETTINGS['plugin_activated'] );
-            wp_safe_redirect( admin_url( 'admin.php?page=catalogx-setup' ) );
+            wp_safe_redirect( admin_url( 'index.php?page=catalogx-setup' ) );
             exit;
         }
 
@@ -117,9 +120,9 @@ final class CatalogX {
         }
 
         $strings = array(
-            'add_to_quote'    => __( 'Add to Quote', 'catalogx' ),
-            'view_quote'      => __( 'View Quote', 'catalogx' ),
-            'send_an_enquiry' => __( 'Send an enquiry', 'catalogx' ),
+            'add_to_quote'    => __( 'Add to Quote', 'woocommerce-catalog-enquiry' ),
+            'view_quote'      => __( 'View Quote', 'woocommerce-catalog-enquiry' ),
+            'send_an_enquiry' => __( 'Send an enquiry', 'woocommerce-catalog-enquiry' ),
         );
 
         foreach ( $strings as $key => $value ) {
@@ -169,6 +172,16 @@ final class CatalogX {
         $this->services['current_user_id'] = get_current_user_id();
         $this->services['current_user']    = wp_get_current_user();
         $this->services['setting']         = new Setting();
+
+        // "Advanced" log level: on top of the usual messages/errors, also logs every catalog sync/import
+        // step in detail. Off by default, toggled in Settings > System.
+        $this->services['logger']->set_advanced_resolver(
+            function () {
+                return in_array( 'catalogx_adv_log', (array) $this->services['setting']->get_setting( 'catalogx_adv_log', array() ), true );
+            }
+        );
+
+        $this->services['actions']         = new Deprecated\DeprecatedActionHooks();
         $this->services['admin']           = new Admin();
         $this->services['frontend']        = new Frontend();
         $this->services['rest']            = new RestAPI\Rest();
@@ -178,6 +191,9 @@ final class CatalogX {
         $this->services['session']         = new Core\Session();
         $this->services['quotecart']       = new Core\QuoteCart();
         $this->services['communications']  = new Communications();
+        $this->services['engagement']      = new EngagementProvider();
+        $this->services['log_cleanup']->schedule();
+
         // Load all active modules.
         $this->services['modules']->load_active_modules();
 
@@ -185,10 +201,8 @@ final class CatalogX {
         $this->services['frontendscripts'] = new FrontendScripts();
         $this->services['vuloform']        = new Integrations\VuloForm\Integration();
         $this->services['vulomail']        = new Integrations\VuloMail\Integration();
-        $this->initialize_catalogx_log();
 
         do_action( 'catalogx_loaded' );
-        flush_rewrite_rules();
     }
 
     /**
@@ -226,38 +240,9 @@ final class CatalogX {
      */
     public function deactivate() {
         delete_option( Utill::CATALOGX_OTHER_SETTINGS['installed'] );
-        delete_option( Utill::CATALOGX_OTHER_SETTINGS['plugin_page_install'] );
         flush_rewrite_rules();
-    }
 
-    /**
-     * Load Localisation files.
-     * Note: the first-loaded translation file overrides any following ones if the same translation is present
-     *
-     * @return void
-     */
-    public function load_plugin_textdomain() {
-        global $wp_version;
-        if ( version_compare( $wp_version, '6.7', '<' ) ) {
-            load_plugin_textdomain( 'catalogx', false, plugin_basename( dirname( __DIR__ ) ) . '/languages' );
-        } else {
-            load_textdomain( 'catalogx', WP_LANG_DIR . '/plugins/catalogx-' . determine_locale() . '.mo' );
-        }
-    }
-
-    /**
-     * Get catalogx log file name.
-     */
-    public function initialize_catalogx_log() {
-        // The log file name is stored in the options table because it is generated with an arbitrary name.
-        $log_file_name = get_option( Utill::CATALOGX_OTHER_SETTINGS['log_file'] );
-
-        if ( ! $log_file_name ) {
-            $log_file_name = uniqid( 'error' ) . '.txt';
-            update_option( Utill::CATALOGX_OTHER_SETTINGS['log_file'], $log_file_name );
-        }
-
-        $this->services['log_file'] = CatalogX()->catalogx_logs_dir . '/' . $log_file_name;
+        $this->services['log_cleanup']->unschedule();
     }
 
     /**

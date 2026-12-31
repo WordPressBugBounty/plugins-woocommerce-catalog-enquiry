@@ -65,7 +65,6 @@ class Utill {
         'run_installer'       => 'catalogx_run_installer',
         'installed'           => 'catalogx_installed',
         'plugin_activated'    => 'catalogx_plugin_activated',
-        'plugin_page_install' => 'dc_product_vendor_plugin_page_install',
         'tour_completed'      => 'catalogx_tour_completed',
         'plugin_db_version'   => 'catalogx_version',
         'log_file'            => 'catalogx_log_file',
@@ -82,160 +81,12 @@ class Utill {
     public const ACTIVE_MODULES_DB_KEY = 'catalogx_all_active_module_list';
 
     /**
-     * Write log entry to CatalogX log file.
-     *
-     * @param mixed  $message Log message, Exception, or WP_Error.
-     * @param string $log_type Log level/type.
-     * @param array  $log_context Additional log context.
-     *
-     * @return bool
-     */
-    public static function log( $message = '', $log_type = 'INFO', $log_context = array() ) {
-        global $wp_filesystem, $wpdb;
-
-        // Initialize WordPress filesystem.
-        if ( empty( $wp_filesystem ) ) {
-            require_once ABSPATH . 'wp-admin/includes/file.php';
-            WP_Filesystem();
-        }
-
-        if ( ! $wp_filesystem ) {
-            return false;
-        }
-
-        $logs_dir = trailingslashit( CatalogX()->catalogx_logs_dir );
-        $log_file = CatalogX()->log_file;
-
-        if ( ! $wp_filesystem->is_dir( $logs_dir ) ) {
-            wp_mkdir_p( $logs_dir );
-        }
-
-        try {
-            $htaccess_file = $logs_dir . '.htaccess';
-            $index_file    = $logs_dir . 'index.html';
-
-            if ( ! $wp_filesystem->exists( $htaccess_file ) ) {
-                $wp_filesystem->put_contents(
-                    $htaccess_file,
-                    'deny from all',
-                    FS_CHMOD_FILE
-                );
-            }
-
-            if ( ! $wp_filesystem->exists( $index_file ) ) {
-                $wp_filesystem->put_contents(
-                    $index_file,
-                    '',
-                    FS_CHMOD_FILE
-                );
-            }
-        } catch ( \Exception $exception ) {
-            error_log( $exception->getMessage() );
-        }
-
-        if ( $message instanceof \Exception ) {
-            $log_type    = 'EXCEPTION';
-            $log_context = array_merge(
-                $log_context,
-                array(
-                    'exception_message' => $message->getMessage(),
-                    'exception_code'    => $message->getCode(),
-                    'exception_file'    => $message->getFile(),
-                    'exception_line'    => $message->getLine(),
-                    'exception_trace'   => $message->getTraceAsString(),
-                )
-            );
-            $message     = 'Exception occurred';
-        }
-
-        if ( $message instanceof \WP_Error ) {
-            $log_type    = 'WP_ERROR';
-            $log_context = array_merge(
-                $log_context,
-                array(
-                    'error_code'    => $message->get_error_code(),
-                    'error_message' => $message->get_error_message(),
-                    'error_data'    => $message->get_error_data(),
-                )
-            );
-            $message     = 'WP_Error occurred';
-        }
-
-        if ( ! empty( $wpdb->last_error ) ) {
-            $log_context['db_error'] = $wpdb->last_error;
-            $log_context['db_query'] = $wpdb->last_query;
-        }
-
-        $backtrace = debug_backtrace( DEBUG_BACKTRACE_IGNORE_ARGS, 2 );
-        $caller    = $backtrace[1] ?? array();
-        $timestamp = current_time( 'mysql' );
-
-        $log_metadata = array_merge(
-            array(
-                'type'      => $log_type,
-                'timestamp' => $timestamp,
-                'file'      => $caller['file'] ?? '',
-                'line'      => $caller['line'] ?? '',
-                'stack'     => wp_debug_backtrace_summary(),
-            ),
-            $log_context
-        );
-
-        // Prepare log lines.
-        $log_lines = array();
-        foreach ( $log_metadata as $context_key => $context_value ) {
-            if ( ! is_scalar( $context_value ) ) {
-                $context_value = wp_json_encode( $context_value );
-            }
-
-            $log_lines[] = sprintf(
-                '%1$s : %2$s: %3$s',
-                $timestamp,
-                $context_key,
-                trim( (string) $context_value )
-            );
-        }
-
-        // Add main message.
-        $formatted_message = is_scalar( $message )
-            ? trim( (string) $message )
-            : wp_json_encode( $message );
-
-        $log_lines[] = sprintf(
-            '%1$s : message: %2$s',
-            $timestamp,
-            trim( $formatted_message )
-        );
-
-        $log_entry = implode( PHP_EOL, $log_lines ) . PHP_EOL;
-
-        // Get existing logs.
-        $existing_log_content = '';
-
-        if ( $wp_filesystem->exists( $log_file ) ) {
-            $existing_log_content = $wp_filesystem->get_contents( $log_file );
-        }
-
-        // Add spacing between log entries.
-        if ( ! empty( $existing_log_content ) ) {
-            $log_entry = PHP_EOL . $log_entry;
-        }
-
-        // Write logs.
-        return $wp_filesystem->put_contents(
-            $log_file,
-            $existing_log_content . $log_entry,
-            FS_CHMOD_FILE
-        );
-    }
-
-    /**
      * Check is Catalog Pro is active or not.
      *
      * @return bool
      */
-    public static function is_khali_dabba() {
-        return apply_filters( 'kothay_dabba_catalogx', false );
+    public static function catalogx_is_data_populated() {
+        return apply_filters( 'catalogx_has_populated_data', false );
     }
 
     /**
@@ -266,16 +117,21 @@ class Utill {
     /**
      * Create atachment from array of fiels.
      *
-     * @param mixed $uploaded_file Array representing the uploaded file.
+     * @param mixed  $uploaded_file Array representing the uploaded file.
+     * @param string $post_status   Attachment post status. Default 'inherit' (public, as a normal
+     *                              Media Library item). Pass 'private' to keep it out of public listing/URLs.
      * @return int|\WP_Error
      */
-    public static function create_attachment_from_files_array( $uploaded_file ) {
+    public static function create_attachment_from_files_array( $uploaded_file, $post_status = 'inherit' ) {
         require_once ABSPATH . 'wp-admin/includes/file.php';
         require_once ABSPATH . 'wp-admin/includes/image.php';
-        require_once ABSPATH . 'wp-admin/includes/media.php';
 
         // Handle the file upload.
         $upload = wp_handle_upload( $uploaded_file, array( 'test_form' => false ) );
+
+        if ( ! empty( $upload['error'] ) ) {
+            return 0;
+        }
 
         // Prepare the attachment.
         $file_path = $upload['file'];
@@ -288,7 +144,7 @@ class Utill {
             'post_mime_type' => $file_type['type'],
             'post_title'     => preg_replace( '/\.[^.]+$/', '', $file_name ),
             'post_content'   => '',
-            'post_status'    => 'inherit',
+            'post_status'    => $post_status,
         );
 
         // Insert attachment into the media library.
@@ -394,11 +250,11 @@ class Utill {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             $error = new \WP_Error(
                 'invalid_nonce',
-                esc_html__( 'Invalid nonce.', 'catalogx' ),
+                esc_html__( 'Invalid nonce.', 'woocommerce-catalog-enquiry' ),
                 array( 'status' => 403 )
             );
 
-            self::log( $error );
+            CatalogX()->logger->log( $error );
 
             return $error;
         }
@@ -483,11 +339,11 @@ class Utill {
      */
     public static function server_error( \Exception $exception ) {
 
-        self::log( $exception );
+        CatalogX()->logger->log( $exception );
 
         return new \WP_Error(
             'server_error',
-            esc_html__( 'Unexpected server error.', 'catalogx' ),
+            esc_html__( 'Unexpected server error.', 'woocommerce-catalog-enquiry' ),
             array(
                 'status' => 500,
             )

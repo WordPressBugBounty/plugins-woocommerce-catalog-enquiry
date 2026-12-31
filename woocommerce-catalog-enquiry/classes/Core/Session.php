@@ -55,17 +55,11 @@ class Session extends \WC_Session {
      * Constructor for the session class.
      */
     public function __construct() {
-        if ( ! defined( 'COOKIEHASH' ) ) {
-            $siteurl = get_site_option( 'siteurl' );
-            define(
-                'COOKIEHASH',
-                md5(
-                    $siteurl ? $siteurl : wp_guess_url()
-                )
-            );
-        }
-
-        $this->cookie_name = 'catalogx_session_' . COOKIEHASH;
+        // A hash of our own, scoped to this plugin's cookie only - not WordPress' own COOKIEHASH,
+        // which also names its authentication cookies and shouldn't be echoed into ours.
+        $siteurl      = get_site_option( 'siteurl' );
+        $cookie_hash  = md5( 'catalogx_' . ( $siteurl ? $siteurl : wp_guess_url() ) );
+        $this->cookie_name = 'catalogx_session_' . $cookie_hash;
         $session_cookie    = $this->get_session_cookie();
 
         if ( $session_cookie ) {
@@ -130,7 +124,7 @@ class Session extends \WC_Session {
      * @return bool
      */
     public function has_session() {
-        return ! empty( filter_input( INPUT_COOKIE, $this->cookie_name ) ) || $this->is_cookie_set || is_user_logged_in();
+        return ! empty( filter_input( INPUT_COOKIE, $this->cookie_name, FILTER_SANITIZE_FULL_SPECIAL_CHARS ) ) || $this->is_cookie_set || is_user_logged_in();
     }
 
     /**
@@ -163,13 +157,14 @@ class Session extends \WC_Session {
      * @return bool|array
      */
     public function get_session_cookie() {
-        $cookie_value = filter_input( INPUT_COOKIE, $this->cookie_name );
+        $cookie_value = sanitize_text_field( (string) filter_input( INPUT_COOKIE, $this->cookie_name, FILTER_SANITIZE_FULL_SPECIAL_CHARS ) );
+        $cookie_parts = explode( '||', $cookie_value );
 
-        if ( empty( $cookie_value ) ) {
+        if ( 4 !== count( $cookie_parts ) ) {
             return false;
         }
 
-        list( $customer_id, $session_expiration, $session_expiring, $cookie_hash ) = explode( '||', $cookie_value );
+        list( $customer_id, $session_expiration, $session_expiring, $cookie_hash ) = $cookie_parts;
 
         // Validate hash.
         $cookie_signature = $customer_id . '|' . $session_expiration;

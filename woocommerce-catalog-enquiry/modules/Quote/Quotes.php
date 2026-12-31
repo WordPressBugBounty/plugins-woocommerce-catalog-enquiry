@@ -79,7 +79,7 @@ class Quotes extends \WP_REST_Controller {
             $form_data = $request->get_param( 'formData' ) ?? $request->get_param( 'enquiry' ) ?? array();
 
             if ( empty( $form_data ) ) {
-                return new \WP_Error( 'invalid_data', __( 'Missing form data.', 'catalogx' ), array( 'status' => 400 ) );
+                return new \WP_Error( 'invalid_data', __( 'Missing form data.', 'woocommerce-catalog-enquiry' ), array( 'status' => 400 ) );
             }
 
             // Sanitize input fields.
@@ -88,9 +88,26 @@ class Quotes extends \WP_REST_Controller {
             $customer_phone   = isset( $form_data['phone'] ) ? sanitize_text_field( $form_data['phone'] ) : '';
             $customer_message = isset( $form_data['message'] ) ? sanitize_textarea_field( $form_data['message'] ) : '';
 
-            // Retrieve customer or create guest data.
-            $customer    = ! empty( $customer_email ) ? get_user_by( 'email', $customer_email ) : get_user_by( 'email', $form_data['email'] );
-            $customer_id = $customer ? $customer->ID : Util::get_customer_id_by_email( $customer_email );
+            $customer    = is_user_logged_in() ? wp_get_current_user() : null;
+            $customer_id = $customer ? $customer->ID : 0;
+
+            // catalogx_create_item_permissions_check() only checks the user's capability, not the
+            // per-user/role and per-product exclusion rules - enforce those here too, so a direct
+            // REST call can't bypass them (and no order is created for an excluded user/product).
+            if ( ! Util::is_user_eligible_for_quote() ) {
+                return new \WP_Error( 'catalogx_quote_not_available', __( 'Quotes are not available for your account.', 'woocommerce-catalog-enquiry' ), array( 'status' => 403 ) );
+            }
+
+            // Get product data.
+            $product_data = $request->get_param( 'formData' ) ? CatalogX()->quotecart->get_cart_contents() : $form_data['product_info'];
+
+            foreach ( $product_data as $item ) {
+                $exclusion_product_id = isset( $item['product_id'] ) ? $item['product_id'] : ( isset( $item['id'] ) ? $item['id'] : null );
+
+                if ( $exclusion_product_id && ! Util::is_product_eligible_for_quote( (int) $exclusion_product_id ) ) {
+                    return new \WP_Error( 'catalogx_quote_not_available', __( 'Quotes are not available for one or more of these products.', 'woocommerce-catalog-enquiry' ), array( 'status' => 403 ) );
+                }
+            }
 
             // Order arguments.
             $args = array(
@@ -101,25 +118,23 @@ class Quotes extends \WP_REST_Controller {
             // Create order.
             $order = wc_create_order( $args );
             if ( ! $order ) {
-                return new WP_Error( 'order_error', __( 'Failed to create order.', 'catalogx' ), array( 'status' => 500 ) );
+                return new WP_Error( 'order_error', __( 'Failed to create order.', 'woocommerce-catalog-enquiry' ), array( 'status' => 500 ) );
             }
 
             // Add customer details.
             $order->set_customer_id( $customer_id );
             $order->set_billing_first_name( $customer_name ? $customer_name : ( $customer ? $customer->display_name : '' ) );
-            $order->set_billing_email( empty( $customer_email ) ? $customer->user_email : $customer_email );
+            $order->set_billing_email( empty( $customer_email ) && $customer ? $customer->user_email : $customer_email );
             $order->set_billing_phone( $customer_phone );
 
-            // Get product data.
-            $product_data = $request->get_param( 'formData' ) ? CatalogX()->quotecart->get_cart_contents() : $form_data['product_info'];
-            $product_info = array();
-            $product_ids  = array();
+            $quote_line_items = array();
+            $product_ids      = array();
 
             foreach ( $product_data as $item ) {
                 $product_id = isset( $item['product_id'] ) ? $item['product_id'] : ( isset( $item['id'] ) ? $item['id'] : null );
                 $quantity   = isset( $item['quantity'] ) ? intval( $item['quantity'] ) : 0;
 
-                $product_info[] = array(
+                $quote_line_items[] = array(
                     'product_id' => $product_id,
                     'quantity'   => $quantity,
                 );
@@ -149,12 +164,12 @@ class Quotes extends \WP_REST_Controller {
             // Send email.
             $quote_rows = '';
 
-            foreach ( $product_info as $item ) {
+            foreach ( $quote_line_items as $item ) {
                 $quote_product = $item['product_id'] ? wc_get_product( $item['product_id'] ) : null;
 
                 $quote_rows .= sprintf(
                     '<tr><td>%s</td><td>%s</td></tr>',
-                    esc_html( $quote_product ? $quote_product->get_name() : __( 'Unknown product', 'catalogx' ) ),
+                    esc_html( $quote_product ? $quote_product->get_name() : __( 'Unknown product', 'woocommerce-catalog-enquiry' ) ),
                     esc_html( $item['quantity'] )
                 );
             }

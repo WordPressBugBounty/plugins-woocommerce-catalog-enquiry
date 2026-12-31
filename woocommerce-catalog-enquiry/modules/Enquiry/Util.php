@@ -24,7 +24,7 @@ class Util {
      *
      * @return bool
      */
-    public static function is_available() {
+    public static function is_user_eligible_for_enquiry() {
         // Get the current user.
         $current_user = CatalogX()->current_user;
 
@@ -68,7 +68,7 @@ class Util {
      * @param int $product_id The product ID to check availability for.
      * @return bool True if enquiry is available, false otherwise.
      */
-    public static function is_available_for_product( $product_id ) {
+    public static function is_product_eligible_for_enquiry( $product_id ) {
         if ( Utill::is_product_excluded( $product_id, 'enquiry' ) ) {
             return false;
         }
@@ -140,14 +140,17 @@ class Util {
 
         $where_sql = $conditions ? ' WHERE ' . implode( ' AND ', $conditions ) : '';
 
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-        return $wpdb->get_results(
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, PluginCheck.Security.DirectDB.UnescapedDBParameter -- plugin's own table; $where_sql is built only from placeholder conditions, one value each.
+        $rows = $wpdb->get_results(
             $wpdb->prepare(
                 'SELECT * FROM %i' . $where_sql . ' ORDER BY date DESC',
                 $table_name,
                 ...$values
             )
-        ) ?? array();
+        );
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, PluginCheck.Security.DirectDB.UnescapedDBParameter
+
+        return $rows ?? array();
     }
 
 }
